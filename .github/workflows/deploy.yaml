@@ -4,330 +4,41 @@ on:
   push:
     branches:
     - main
+    tags:
+    - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: gh-pages
+  cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v4
       with:
         ref: main
-        path: v3.1.2
-    - name: Build HTML for main
-      env: 
-        VERSION: 3.1.2
+        fetch-depth: 0
+
+    - uses: actions/setup-java@v4
+      with:
+        distribution: temurin
+        java-version: '17'
+
+    - name: Build HTML for all releases
       run: |
            # install requirements
            pip install markdown2 rdflib pyyaml
-           # generate widoco
-           wget -O widoco.jar https://github.com/dgarijo/Widoco/releases/download/v1.4.25/widoco-1.4.25-jar-with-dependencies_JDK-11.jar
-           
-
-           mkdir public
-           mkdir public/$VERSION
-           java -jar widoco.jar -ontFile v$VERSION/pmdco.owl -outFolder public/$VERSION  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/$VERSION/doc           
-           cp public/$VERSION/doc/index-en.html public/$VERSION/doc/index.html
-           cp public/$VERSION/doc/ontology.owl public/$VERSION/doc/ontology.rdf
-           # make it available also at "base" 
-           cp -r public/$VERSION/doc/* public  
-           # make it available also at "3.1.0" 
-           cp -r public/$VERSION/doc/* public/$VERSION
-
-           # generate static docs 
-           python v$VERSION/docs/docs_HTML/scripts/run_all.py
-           ls 
-           ls v$VERSION
-           ls v$VERSION/docs/docs_HTML/HTML_Docs/
-    
-           mkdir public/docs
-           mkdir public/$VERSION/docs
-           cp -r v$VERSION/docs/docs_HTML/HTML_Docs/* public/docs/
-           cp -r v$VERSION/docs/docs_HTML/HTML_Docs/* public/$VERSION/docs/
-
-           # AI-agent discovery: publish a root-level llms.txt (llmstxt.org
-           # convention) so agents that probe <site>/llms.txt find the docs.
-           cp v$VERSION/docs/docs_HTML/llms-root.txt public/llms.txt
-           # robots.txt + sitemap.xml at the site root for search/AI crawlers.
-           cp v$VERSION/docs/docs_HTML/robots.txt public/robots.txt
-           cp v$VERSION/docs/docs_HTML/HTML_Docs/sitemap.xml public/sitemap.xml
-
-    - uses: actions/checkout@v3
-      with:
-        ref: main
-        path: v3.1.1
-    - name: Build HTML for main
-      env: 
-        VERSION: 3.1.1
-      run: |
-          
-           #mkdir public
-           mkdir public/$VERSION
-           java -jar widoco.jar -ontFile v$VERSION/pmdco.owl -outFolder public/$VERSION  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/$VERSION/doc           
-           cp public/$VERSION/doc/index-en.html public/$VERSION/doc/index.html
-           cp public/$VERSION/doc/ontology.owl public/$VERSION/doc/ontology.rdf
-           
-           # make it available also at "base" 
-           # no, that's not the recent version anymore: cp -r public/3.0.0/doc/* public  
-
-           # make it available also at "3.0.0" 
-           cp -r public/$VERSION/doc/* public/$VERSION
-
-           # generate static docs 
-           python v$VERSION/docs/docs_HTML/scripts/run_all.py
-           ls 
-           ls v$VERSION
-           ls v$VERSION/docs/docs_HTML/HTML_Docs/
-    
-           #mkdir public/docs
-           mkdir public/$VERSION/docs
-           #cp -r v3.0.0/docs/docs_HTML/HTML_Docs/* public/docs/
-           cp -r v$VERSION/docs/docs_HTML/HTML_Docs/* public/$VERSION/docs/
-
-    - uses: actions/checkout@v3
-      with:
-        ref: main
-        path: v3.1.0
-    - name: Build HTML for main
-      env: 
-        VERSION: 3.1.0
-      run: |
-          
-           #mkdir public
-           mkdir public/$VERSION
-           java -jar widoco.jar -ontFile v$VERSION/pmdco.owl -outFolder public/$VERSION  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/$VERSION/doc           
-           cp public/$VERSION/doc/index-en.html public/$VERSION/doc/index.html
-           cp public/$VERSION/doc/ontology.owl public/$VERSION/doc/ontology.rdf
-           
-           # make it available also at "base" 
-           # no, that's not the recent version anymore: cp -r public/3.0.0/doc/* public  
-
-           # make it available also at "3.0.0" 
-           cp -r public/$VERSION/doc/* public/$VERSION
-
-           # generate static docs 
-           python v$VERSION/docs/docs_HTML/scripts/run_all.py
-           ls 
-           ls v$VERSION
-           ls v$VERSION/docs/docs_HTML/HTML_Docs/
-    
-           #mkdir public/docs
-           mkdir public/$VERSION/docs
-           #cp -r v3.0.0/docs/docs_HTML/HTML_Docs/* public/docs/
-           cp -r v$VERSION/docs/docs_HTML/HTML_Docs/* public/$VERSION/docs/
-
-
-    - uses: actions/checkout@v3
-      with:
-        ref: main
-        path: v3.0.0
-    - name: Build HTML for main
-      env: 
-        VERSION: 3.0.0
-      run: |
-          
-           #mkdir public
-           mkdir public/$VERSION
-           java -jar widoco.jar -ontFile v$VERSION/pmdco.owl -outFolder public/$VERSION  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/$VERSION/doc           
-           cp public/$VERSION/doc/index-en.html public/$VERSION/doc/index.html
-           cp public/$VERSION/doc/ontology.owl public/$VERSION/doc/ontology.rdf
-           
-           # make it available also at "base" 
-           # no, that's not the recent version anymore: cp -r public/3.0.0/doc/* public  
-
-           # make it available also at "3.0.0" 
-           cp -r public/$VERSION/doc/* public/$VERSION
-
-           # generate static docs 
-           python v$VERSION/docs/docs_HTML/scripts/run_all.py
-           ls 
-           ls v$VERSION
-           ls v$VERSION/docs/docs_HTML/HTML_Docs/
-    
-           #mkdir public/docs
-           mkdir public/$VERSION/docs
-           #cp -r v3.0.0/docs/docs_HTML/HTML_Docs/* public/docs/
-           cp -r v$VERSION/docs/docs_HTML/HTML_Docs/* public/$VERSION/docs/
-
-     
-    - uses: actions/checkout@v3
-      with:
-        ref: main
-        path: v3.0.0-rc2
-    - name: Build HTML for main
-      run: |
-           # install D2
-           curl -fsSL https://d2lang.com/install.sh | sh -s --
-           pip install mkdocs-d2-plugin
-          
-           java -jar widoco.jar -ontFile v3.0.0-rc2/pmdco.owl -outFolder public/3.0.0-rc2  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/3.0.0-rc2/doc           
-           cp public/3.0.0-rc2/doc/index-en.html public/3.0.0-rc2/doc/index.html
-           cp public/3.0.0-rc2/doc/ontology.owl public/3.0.0-rc2/doc/ontology.rdf
-
-           pip install mkdocs
-           cd v3.0.0-rc2
-           mkdocs build -f mkdocs.yaml
-
-           cd ..
-           mkdir public/3.0.0-rc2/docs
-           cp -r v3.0.0-rc2/site/* public/3.0.0-rc2/docs/
-           cp -r public/3.0.0-rc2/doc/* public/3.0.0-rc2
-
-
-    - uses: actions/checkout@v3
-      with:
-        ref: main
-        path: v3.0.0-rc1
-    - name: Build HTML for main
-      run: |
-           # install D2
-           curl -fsSL https://d2lang.com/install.sh | sh -s --
-           pip install mkdocs-d2-plugin
-          
-           java -jar widoco.jar -ontFile v3.0.0-rc1/pmdco.owl -outFolder public/3.0.0-rc1  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/3.0.0-rc1/doc           
-           cp public/3.0.0-rc1/doc/index-en.html public/3.0.0-rc1/doc/index.html
-           cp public/3.0.0-rc1/doc/ontology.owl public/3.0.0-rc1/doc/ontology.rdf
-
-           pip install mkdocs
-           cd v3.0.0-rc1
-           mkdocs build -f mkdocs.yaml
-
-           cd ..
-           mkdir public/3.0.0-rc1/docs
-           cp -r v3.0.0-rc1/site/* public/3.0.0-rc1/docs/
-           cp -r public/3.0.0-rc1/doc/* public/3.0.0-rc1
-
-    - uses: actions/checkout@v3
-      with:
-        ref: v3.0.0-alpha4
-        path: v3.0.0-alpha4
-    - name: Build HTML for 3.0.0-alpha4
-
-      run: |
-           pip install pymdown-extensions
-           mkdir public/3.0.0-alpha4
-           java -jar widoco.jar -ontFile v3.0.0-alpha4/pmdco.owl -outFolder public/3.0.0-alpha4  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/3.0.0-alpha4/doc           
-           cp public/3.0.0-alpha4/doc/index-en.html public/3.0.0-alpha4/doc/index.html
-           cp public/3.0.0-alpha4/doc/ontology.owl public/3.0.0-alpha4/doc/ontology.rdf
-
-           pip install mkdocs
-           cd v3.0.0-alpha4
-           mkdocs build -f mkdocs.yaml
-
-           cd ..
-           mkdir public/3.0.0-alpha4/docs
-           
-           cp -r v3.0.0-alpha4/site/* public/3.0.0-alpha4/docs/
-           cp -r public/3.0.0-alpha4/doc/* public/3.0.0-alpha4
-
-
-    - uses: actions/checkout@v3
-      with:
-        ref: v3.0.0-alpha3
-        path: v3.0.0-alpha3
-    - name: Build HTML for 3.0.0-alpha3
-
-      run: |
-           pip install pymdown-extensions
-           mkdir public/3.0.0-alpha3
-           java -jar widoco.jar -ontFile v3.0.0-alpha3/pmdco.owl -outFolder public/3.0.0-alpha3  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/3.0.0-alpha3/doc           
-           cp public/3.0.0-alpha3/doc/index-en.html public/3.0.0-alpha3/doc/index.html
-           cp public/3.0.0-alpha3/doc/ontology.owl public/3.0.0-alpha3/doc/ontology.rdf
-
-           pip install mkdocs
-           cd v3.0.0-alpha3
-           mkdocs build -f mkdocs.yaml
-
-           cd ..
-           mkdir public/3.0.0-alpha3/docs
-           
-           cp -r v3.0.0-alpha3/site/* public/3.0.0-alpha3/docs/
-           cp -r public/3.0.0-alpha3/doc/* public/3.0.0-alpha3
-
-
-
-    - uses: actions/checkout@v3
-      with:
-        ref: v3.0.0-alpha2
-        path: v3.0.0-alpha2
-    - name: Build HTML for 3.0.0-alpha2
-
-      run: |
-           pip install pymdown-extensions
-           mkdir public/3.0.0-alpha2
-           java -jar widoco.jar -ontFile v3.0.0-alpha2/pmdco.owl -outFolder public/3.0.0-alpha2  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/3.0.0-alpha2/doc           
-           cp public/3.0.0-alpha2/doc/index-en.html public/3.0.0-alpha2/doc/index.html
-           cp public/3.0.0-alpha2/doc/ontology.owl public/3.0.0-alpha2/doc/ontology.rdf
-
-           pip install mkdocs
-           cd v3.0.0-alpha2
-           mkdocs build -f mkdocs.yaml
-
-           cd ..
-           mkdir public/3.0.0-alpha2/docs
-           
-           cp -r v3.0.0-alpha2/site/* public/3.0.0-alpha2/docs/
-           cp -r public/3.0.0-alpha2/doc/* public/3.0.0-alpha2
-
-
-
-    - uses: actions/checkout@v3
-      with:
-        ref: v3.0.0-alpha1
-        path: v3.0.0-alpha1
-    - name: Build HTML for 3.0.0-alpha1
-
-      run: |
-           
-           mkdir public/3.0.0-alpha1
-           java -jar widoco.jar -ontFile v3.0.0-alpha1/pmdco.owl -outFolder public/3.0.0-alpha1  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/3.0.0-alpha1/doc           
-           cp public/3.0.0-alpha1/doc/index-en.html public/3.0.0-alpha1/doc/index.html
-           cp public/3.0.0-alpha1/doc/ontology.owl public/3.0.0-alpha1/doc/ontology.rdf
-
-           pip install mkdocs
-           cd v3.0.0-alpha1
-           mkdocs build -f mkdocs.yaml
-
-           cd ..
-           mkdir public/3.0.0-alpha1/docs
-           
-           cp -r v3.0.0-alpha1/site/* public/3.0.0-alpha1/docs/
-           cp -r public/3.0.0-alpha1/doc/* public/3.0.0-alpha1
-           
-    - uses: actions/checkout@v3
-      with:
-        ref: v2.0.7
-        path: v2.0.7
-    - name: Build HTML for 2.0.7
-      run: |
-           mkdir public/2.0.7 
-           java -jar widoco.jar -ontFile v2.0.7/pmd_core.ttl -outFolder public/2.0.7  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/2.0.7/           
-           cp public/2.0.7/index-en.html public/2.0.7/index.html
-
-    - uses: actions/checkout@v3
-      with:
-        ref: v2.0.8
-        path: v2.0.8
-    - name: Build HTML for 2.0.8
-      run: |
-           mkdir public/2.0.8 
-           java -jar widoco.jar -ontFile v2.0.8/pmd_core.ttl -outFolder public/2.0.8  -uniteSections -includeAnnotationProperties -lang en-de  -getOntologyMetadata -noPlaceHolderText -rewriteAll -webVowl           
-           ls public/2.0.8/           
-           cp public/2.0.8/index-en.html public/2.0.8/index.html
+           wget -q -O widoco.jar https://github.com/dgarijo/Widoco/releases/download/v1.4.25/widoco-1.4.25-jar-with-dependencies_JDK-11.jar
+           bash .github/scripts/build-pages.sh
 
     - name: Deploy to GitHub Pages
       if: success()
-      uses: crazy-max/ghaction-github-pages@v3
+      uses: crazy-max/ghaction-github-pages@v4
       with:
         target_branch: gh-pages
         build_dir: public
