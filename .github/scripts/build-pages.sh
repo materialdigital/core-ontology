@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Builds the GitHub Pages site into public/ from the release tags:
-#   public/X.Y.Z/          Widoco docs of every release tag vX.Y.Z (>= MIN_VERSION),
-#                          plus the HTML docs (docs/docs_HTML) of that release in docs/
-#   public/                the latest release, its docs in public/docs/
-# Pre-releases (-alpha, -rc, ...) are not published; w3id resolves them to the root.
+#   public/X.Y.Z[-preN]/   Widoco docs of every release and pre-release tag
+#                          vX.Y.Z[-alphaN|-betaN|-rcN] (>= MIN_VERSION), plus the docs
+#                          of that tag in docs/ (docs/docs_HTML, or mkdocs for older tags)
+#   public/                the latest release (not pre-release), its docs in public/docs/
 # Everything is rebuilt on every run, so a new Widoco or doc builder updates all versions.
 set -euo pipefail
 
@@ -32,19 +32,24 @@ widoco() {
 # docs <tag> <source tree> <target folder>
 docs() {
   local scripts="$2/docs/docs_HTML/scripts"
-  [ -f "$scripts/run_all.py" ] || return 0
+  [ -d "$2/docs" ] || return 0
   # The docs load the ontology hierarchy and pattern files from main;
   # point them to the tag so every version shows its own state
   grep -rlZF "$RAW/refs/heads/main/" "$2/docs" | xargs -0 -r sed -i "s#$RAW/refs/heads/main/#$RAW/refs/tags/$1/#g"
-  python3 "$scripts/run_all.py" --out-dir "$3/docs"
+  if [ -f "$scripts/run_all.py" ]; then
+    python3 "$scripts/run_all.py" --out-dir "$3/docs"
+  elif [ -f "$2/mkdocs.yaml" ]; then
+    mkdocs build -f "$2/mkdocs.yaml" -d "$3/docs"
+  fi
 }
 
 rm -rf "$OUT"
 mkdir -p "$OUT"
 
-# Release tags: vX.Y.Z (also the historic spellings V2.0.1 and v.2.0.2), no pre-releases
+# Release tags vX.Y.Z and pre-release tags vX.Y.Z-alphaN/-betaN/-rcN
+# (also the historic spellings V2.0.1 and v.2.0.2)
 latest=
-for tag in $(git tag -l | grep -E '^[vV]\.?[0-9]+\.[0-9]+\.[0-9]+$'); do
+for tag in $(git tag -l | grep -E '^[vV]\.?[0-9]+\.[0-9]+\.[0-9]+(-(alpha|beta|rc)[0-9]+)?$'); do
   version=$(echo "$tag" | sed -E 's/^[vV]\.?//')
   [ "$(printf '%s\n%s\n' "$MIN_VERSION" "$version" | sort -V | head -1)" = "$MIN_VERSION" ] || continue
 
@@ -57,6 +62,8 @@ for tag in $(git tag -l | grep -E '^[vV]\.?[0-9]+\.[0-9]+\.[0-9]+$'); do
   widoco "$ont" "$OUT/$version"
   docs "$tag" "$src" "$OUT/$version"
 
+  # The root shows the latest release, never a pre-release
+  case "$version" in *-*) continue ;; esac
   if [ -z "$latest" ] || [ "$(printf '%s\n%s\n' "$latest" "$version" | sort -V | tail -1)" = "$version" ]; then
     latest=$version
     latest_src=$src
