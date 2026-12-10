@@ -1,4 +1,4 @@
-# PMDco Issue #394 — review candidate. RDF semantics unchanged from the 94-triple file.
+# PMDco Issue #394 — review candidate. Includes two explicit RO towards assertions.
 # Human-readable prefixes follow the PMDco patterns/README.md convention.
 @prefix ex:   <https://w3id.org/pmd/co/pattern/different_qualities_in_object_matter_microstructure/example/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -27,6 +27,7 @@
 @prefix part_of: <http://purl.obolibrary.org/obo/BFO_0000050> .
 @prefix has_member: <http://purl.obolibrary.org/obo/RO_0002351> .
 @prefix relational_property_of: <https://w3id.org/pmd/co/PMD_0025999> .
+@prefix towards: <http://purl.obolibrary.org/obo/RO_0002503> .
 @prefix has_numerator: <https://w3id.org/pmd/co/PMD_0020256> .
 @prefix has_denominator: <https://w3id.org/pmd/co/PMD_0020257> .
 @prefix specifies_value_of: <http://purl.obolibrary.org/obo/OBI_0001927> .
@@ -103,11 +104,13 @@ ex:volume_of_B_population_in_surface a volume: ;
 ex:volume_proportion_of_B_crystal_in_bulk a volume_fraction: ;
     rdfs:label "B-grain volume fraction of bulk"@en ;
     relational_property_of: ex:B_crystallite_population_in_bulk, ex:O_bulk ;
+    towards: ex:B_crystallite_population_in_bulk ;
     has_numerator: ex:B_crystallite_population_in_bulk ; # has numerator
     has_denominator: ex:O_bulk .                         # has denominator
 ex:volume_proportion_of_B_crystal_in_surface a volume_fraction: ;
     rdfs:label "B-grain volume fraction of surface"@en ;
     relational_property_of: ex:B_crystallite_population_in_surface, ex:O_surface ;
+    towards: ex:B_crystallite_population_in_surface ;
     has_numerator: ex:B_crystallite_population_in_surface ;
     has_denominator: ex:O_surface .
 

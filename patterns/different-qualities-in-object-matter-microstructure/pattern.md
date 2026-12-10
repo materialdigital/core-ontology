@@ -26,7 +26,7 @@ The simplified ABox schematic is included below and also attached to the [Issue 
 
 ## Volume-fraction pattern: explicit RDF semantics
 
-For each region, `ex:volume_proportion_of_B_crystal_in_*` is a `PMD_0020104` **volume fraction**, a relational property linking (using `PMD_0025999`, *relational property of*) the B-grain population to that region. Current PMDco also axiomatises a volume fraction using exactly one `PMD_0020256` **has numerator** and one `PMD_0020257` **has denominator**, whose bearers have volume qualities. This example asserts both relations and their four `PMD_0020150` (`volume`) qualities explicitly.
+For each region, `ex:volume_proportion_of_B_crystal_in_*` is a `PMD_0020104` **volume fraction**, a relational property linking (using `PMD_0025999`, *relational property of*) the B-grain population to that region. Current PMDco also axiomatises a volume fraction using exactly one `PMD_0020256` **has numerator** and one `PMD_0020257` **has denominator**, whose bearers have volume qualities. This example asserts both relations and their four `PMD_0020150` (`volume`) qualities explicitly. Each volume fraction also uses `RO_0002503` (*towards*) to identify its B-crystallite population.
 
 The *information entity* `ex:B_Crys_Vol_fraction_in_*` is a `PMD_0025997` **concentration value specification** (older pattern name: *fraction value specification*). It relates to its volume-fraction property through `OBI_0001927` **specifies value of**. It stores:
 
@@ -60,6 +60,6 @@ Two application-level approaches were discussed: (1) query composition asserted 
 
 ## Validation and status
 
-This Turtle parses to **94 asserted triples**, with an explicit `xsd:double` percentage value and `UO_0000165` unit for each specification. These basic structural checks do not establish full OWL consistency or SHACL compliance. **Full repository-level OWL reasoning and the complete SHACL/autoshape tests remain outstanding**. The previous 63-triple Ontosphere results do not validate this newer population and numerator/denominator pattern.
+This Turtle parses to **96 asserted triples**, with an explicit `xsd:double` percentage value and `UO_0000165` unit for each specification. These basic structural checks do not establish full OWL consistency or SHACL compliance. **Full repository-level OWL reasoning and the complete SHACL/autoshape tests remain outstanding**. The previous 63-triple Ontosphere results do not validate this newer population and numerator/denominator pattern.
 
-The intended files for this review PR are `shape-data.ttl` (complete asserted ABox), `pattern.md` (explanatory documentation) and `pattern.png` (selective schematic). The schematic is not an exhaustive serialization of all 94 triples.
+The intended files for this review PR are `shape-data.ttl` (complete asserted ABox), `pattern.md` (explanatory documentation) and `pattern.png` (selective schematic). The schematic is not an exhaustive serialization of all 96 triples.
