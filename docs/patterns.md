@@ -105,6 +105,14 @@ To illustrate how usage patterns apply in practice, we follow a single ingot of 
 
 ---
 
+## Pattern 5b - Co-bearer: role, function, and disposition
+<!--@md_file_renderer:https://raw.githubusercontent.com/materialdigital/core-ontology/refs/heads/main/patterns/role%20function%20disposition/pattern.md-->
+<!--@Graphviz_renderer_only_file:https://raw.githubusercontent.com/materialdigital/core-ontology/refs/heads/main/patterns/role%20function%20disposition/shape-data.ttl-->
+<!--@source_code_renderer:https://raw.githubusercontent.com/materialdigital/core-ontology/refs/heads/main/patterns/role%20function%20disposition/shape-data.ttl-->
+(see folder: [patterns/role function disposition/](https://github.com/materialdigital/core-ontology/tree/main/patterns/role%20function%20disposition) )
+
+---
+
 # Section 2:  FAP (frequently applied patterns)
 Some facts are frequently expressed in the domain of MSE. The propably most frequent statement type is one about the properties of a material. From the ontological point of view there are different types of propreties, which are presented in pattern 6. Another frequent situation is to talk about values that result from a measurements and to talk about values that we consider as specifications, like setpoints. This is addressed in pattern 7. If the values a scalar physical quanitities with magnitude and physical unit, we can express the using pattern 8.
 
