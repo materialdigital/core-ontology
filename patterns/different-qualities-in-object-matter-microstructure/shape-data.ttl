@@ -1,0 +1,148 @@
+# PMDco Issue #394 — review candidate. RDF semantics unchanged from the 94-triple file.
+# Human-readable prefixes follow the PMDco patterns/README.md convention.
+@prefix ex:   <https://w3id.org/pmd/co/pattern/different_qualities_in_object_matter_microstructure/example/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+@prefix bfo_object: <http://purl.obolibrary.org/obo/BFO_0000030> .
+@prefix ceramic: <https://w3id.org/pmd/co/PMD_0000546> .
+@prefix mass: <https://w3id.org/pmd/co/PMD_0020133> .
+@prefix chemical_composition: <https://w3id.org/pmd/co/PMD_0000551> .
+@prefix mechanical_property: <https://w3id.org/pmd/co/PMD_0000848> .
+@prefix bulk: <https://w3id.org/pmd/co/PMD_0000538> .
+@prefix surface_layer: <https://w3id.org/pmd/co/PMD_0000965> .
+@prefix object_aggregate: <http://purl.obolibrary.org/obo/BFO_0000027> .
+@prefix crystallite: <https://w3id.org/pmd/co/PMD_0000663> .
+@prefix quality: <http://purl.obolibrary.org/obo/BFO_0000019> .
+@prefix volume: <https://w3id.org/pmd/co/PMD_0020150> .
+@prefix volume_fraction: <https://w3id.org/pmd/co/PMD_0020104> .
+@prefix concentration_value_specification: <https://w3id.org/pmd/co/PMD_0025997> .
+@prefix hardness: <https://w3id.org/pmd/co/PMD_0000773> .
+@prefix process: <http://purl.obolibrary.org/obo/BFO_0000015> .
+@prefix volume_percentage: <http://purl.obolibrary.org/obo/UO_0000165> .
+@prefix has_part: <http://purl.obolibrary.org/obo/BFO_0000051> .
+@prefix has_quality: <http://purl.obolibrary.org/obo/RO_0000086> .
+@prefix has_disposition: <http://purl.obolibrary.org/obo/RO_0000091> .
+@prefix realized_in: <http://purl.obolibrary.org/obo/BFO_0000054> .
+@prefix part_of: <http://purl.obolibrary.org/obo/BFO_0000050> .
+@prefix has_member: <http://purl.obolibrary.org/obo/RO_0002351> .
+@prefix relational_property_of: <https://w3id.org/pmd/co/PMD_0025999> .
+@prefix has_numerator: <https://w3id.org/pmd/co/PMD_0020256> .
+@prefix has_denominator: <https://w3id.org/pmd/co/PMD_0020257> .
+@prefix specifies_value_of: <http://purl.obolibrary.org/obo/OBI_0001927> .
+@prefix has_specified_numeric_value: <http://purl.obolibrary.org/obo/OBI_0001937> .
+@prefix has_measurement_unit_label: <http://purl.obolibrary.org/obo/IAO_0000039> .
+
+# ONE physical pellet, with object and ceramic-material classifications.
+# Global properties are asserted only for this individual; they are NOT copied
+# onto the bulk, surface, or grains.
+ex:Object_pellet_O_and_portion_of_Ceramic_C
+    a bfo_object:, ceramic: ;
+    rdfs:label "Ceramic pellet O (object and ceramic material)"@en ;
+    has_part: ex:O_bulk, ex:O_surface ;
+    has_quality: ex:mass_of_pellet, ex:composition_of_ceramic_C ;
+    has_disposition: ex:ceramic_C_property .
+
+ex:mass_of_pellet a mass: ;
+    rdfs:label "Mass of pellet"@en .
+ex:composition_of_ceramic_C a chemical_composition: ;
+    rdfs:label "Chemical composition of ceramic pellet"@en .
+ex:ceramic_C_property a mechanical_property: ;
+    rdfs:label "Ceramic mechanical property"@en ;
+    realized_in: ex:loadingprocess .
+
+# Distinct spatially localized material parts (existing PMDco terms).
+ex:O_bulk a bulk:, ceramic: ;
+    rdfs:label "Bulk of pellet O"@en ;
+    has_part: ex:B_crystallite_population_in_bulk ;
+    has_quality: ex:volume_of_bulk ;
+    has_disposition: ex:softer_bulk_property .
+ex:O_surface a surface_layer:, ceramic: ;
+    rdfs:label "Surface layer of pellet O"@en ;
+    has_part: ex:B_crystallite_population_in_surface ;
+    has_quality: ex:volume_of_surface ;
+    has_disposition: ex:harder_surface_property .
+
+# B-grain populations, rather than ONE grain representing 5% / 80%.
+# BFO object aggregate is a conservative existing category for multiple grains;
+# the materials-science phase identity (B) is described at example level.
+ex:B_crystallite_population_in_bulk a object_aggregate: ;
+    rdfs:label "B-crystallite population in bulk"@en ;
+    part_of: ex:O_bulk ;
+    has_member: ex:B_crystal_form_in_bulk ;
+    has_quality: ex:volume_of_B_population_in_bulk .
+ex:B_crystallite_population_in_surface a object_aggregate: ;
+    rdfs:label "B-crystallite population in surface"@en ;
+    part_of: ex:O_surface ;
+    has_member: ex:B_crystal_form_in_surface ;
+    has_quality: ex:volume_of_B_population_in_surface .
+
+# Representative grains (members of each population), NOT fraction numerators.
+ex:B_crystal_form_in_bulk a crystallite: ;
+    rdfs:label "Representative B-crystallite in bulk"@en ;
+    has_quality: ex:some_qual5 ;
+    has_disposition: ex:property_of_B_crystal_for_bulk .
+ex:B_crystal_form_in_surface a crystallite: ;
+    rdfs:label "Representative B-crystallite in surface"@en ;
+    has_quality: ex:some_qual6 ;
+    has_disposition: ex:property_of_B_crystal_for_surface .
+ex:some_qual5 a quality: .
+ex:some_qual6 a quality: .
+
+# Explicit volume quality bearers for the numerator and denominator of each
+# volume fraction (see current PMDco PMD_0020104 equivalence axiom).
+ex:volume_of_bulk a volume: ; rdfs:label "Volume of bulk"@en .
+ex:volume_of_surface a volume: ; rdfs:label "Volume of surface"@en .
+ex:volume_of_B_population_in_bulk a volume: ;
+    rdfs:label "Total B-grain volume in bulk"@en .
+ex:volume_of_B_population_in_surface a volume: ;
+    rdfs:label "Total B-grain volume in surface"@en .
+
+# TWO relational volume fractions. Each relates the population to its host
+# region and has exactly one explicit numerator and denominator bearer.
+ex:volume_proportion_of_B_crystal_in_bulk a volume_fraction: ;
+    rdfs:label "B-grain volume fraction of bulk"@en ;
+    relational_property_of: ex:B_crystallite_population_in_bulk, ex:O_bulk ;
+    has_numerator: ex:B_crystallite_population_in_bulk ; # has numerator
+    has_denominator: ex:O_bulk .                         # has denominator
+ex:volume_proportion_of_B_crystal_in_surface a volume_fraction: ;
+    rdfs:label "B-grain volume fraction of surface"@en ;
+    relational_property_of: ex:B_crystallite_population_in_surface, ex:O_surface ;
+    has_numerator: ex:B_crystallite_population_in_surface ;
+    has_denominator: ex:O_surface .
+
+# Value specifications are INFORMATION entities. The actual numbers ARE typed
+# RDF literals (5.0 and 80.0), intentionally visible in these static labels.
+# Unit UO_0000165 = volume-volume percentage; do NOT use decimal or mass/volume.
+ex:B_Crys_Vol_fraction_in_bulk a concentration_value_specification: ;
+    rdfs:label "B-grain volume fraction in bulk — 5 vol%"@en ;
+    specifies_value_of: ex:volume_proportion_of_B_crystal_in_bulk ;
+    has_specified_numeric_value: "5.0"^^xsd:double ;
+    has_measurement_unit_label: volume_percentage: .
+ex:B_Crys_Vol_fraction_in_surface a concentration_value_specification: ;
+    rdfs:label "B-grain volume fraction in surface — 80 vol%"@en ;
+    specifies_value_of: ex:volume_proportion_of_B_crystal_in_surface ;
+    has_specified_numeric_value: "80.0"^^xsd:double ;
+    has_measurement_unit_label: volume_percentage: .
+
+# Illustrative mechanical dispositions. The 'harder' vs 'softer' ordering and
+# any CAUSAL relationship to B-phase fraction are NOT axiomatized.
+ex:softer_bulk_property a hardness: ;
+    rdfs:label "Bulk hardness (qualitatively softer)"@en ;
+    realized_in: ex:some_proc4 .
+ex:harder_surface_property a hardness: ;
+    rdfs:label "Surface hardness (qualitatively harder)"@en ;
+    realized_in: ex:some_proc3 .
+ex:property_of_B_crystal_for_bulk a mechanical_property: ;
+    rdfs:label "Mechanical property of a representative bulk B-grain"@en ;
+    realized_in: ex:some_proc5 .
+ex:property_of_B_crystal_for_surface a mechanical_property: ;
+    rdfs:label "Mechanical property of a representative surface B-grain"@en ;
+    realized_in: ex:some_proc1 .
+
+# Typed placeholder processes make realization targets explicit (synthetic).
+ex:loadingprocess a process: .
+ex:some_proc1 a process: .
+ex:some_proc3 a process: .
+ex:some_proc4 a process: .
+ex:some_proc5 a process: .
