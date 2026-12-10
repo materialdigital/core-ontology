@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Patterns - PMD Core Ontology</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+        <link href="../assets/stylesheets/mkdocs_d2_plugin.css" rel="stylesheet" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Patterns";
+        var mkdocs_page_input_path = "patterns.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> PMD Core Ontology
+        </a>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Welcome</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Introduction%20to%20Ontologies/">Introduction to Ontologies</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../intro/">Introduction to PMDco v3.x.x</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Reused%20ontologies/">Reused Ontologies</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Ontology_structure2/">Ontology Structure</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Patterns</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-1-temporal-region">Pattern 1 - Temporal Region</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-2-process-chain">Pattern 2 - Process Chain</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-3-process-inputs-and-outputs">Pattern 3 - Process Inputs and Outputs</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-4-realizable-entities-role">Pattern 4 - Realizable Entities (Role)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#see-folder-patternsrealizable-entity-role">(see folder: patterns/realizable entity (role)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-5-material-properties-qualities">Pattern 5 - Material Properties (Qualities)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-6-measurement">Pattern 6 - Measurement</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-7-scalar-value-specification">Pattern 7 - Scalar Value Specification</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-8-categorical-value-specification">Pattern 8 - Categorical Value Specification</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pattern-9-simulation-inputoutput">Pattern 9: Simulation input/output</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#more-patterns-at-github">More patterns at GitHub</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../PMDco%20User%20Guide/">PMDco User Guide</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../versions/">Versions and Variants</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../migration/">Migration from 2.x</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../Who%20We%20Are%20%26%20How%20to%20Join/">Who We Are & How to Join</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../publications/">Publications</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../acknowledgements/">Acknowledgements</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">PMD Core Ontology</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Patterns</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="usage-patterns">Usage Patterns</h1>
+<p>In ontology development and usage, <strong>usage patterns</strong> play a critical role in addressing recurring modeling requirements. These patterns provide standardized, reusable semantic snippets that facilitate consistent representation of relationships between instances and entities. Furthermore, such patterns may be used to create SHACL shapes to include constraints in a knowledge representation. By following usage patterns, ontology users and developers can ensure uniformity, clarity, and reusability in their models.</p>
+<p>The sections below illustrate how to read and apply these patterns. Each pattern includes its purpose, description, relevant properties, visualization, and example.</p>
+<h2 id="pattern-1-temporal-region">Pattern 1 - Temporal Region</h2>
+<ul>
+<li><strong>Purpose</strong>: Specifying the boundaries of a process on the time axis. </li>
+<li><strong>Description</strong>: This graph describes a set of temporal relationships among processes, temporal regions, and continuant entities. The graph models how different kinds of entities relate to time and duration through their association with temporal regions and instants.
+Within this model, there are two processes — (ex:process_1) and (ex:process_2) — each representing an occurrence or event that unfolds over time. Both processes are linked to distinct one-dimensional temporal regions (ex:period_1, ex:period_2), via the occupies_temporal_region property. This expresses that each process extends through a particular temporal duration.
+The temporal structure is further refined through hierarchical and boundary definitions. The region (ex:period_1) is described as a proper_temporal_part_of (ex:period_2), indicating that the first period is entirely contained within the second, but not identical to it. The larger region (ex:period_2) has defined temporal boundaries: it has_first_instant (ex:start) and has_last_instant (ex:end), both of which are represented as zero-dimensional temporal regions, signifying discrete points in time marking the beginning and end of that duration.
+In addition to the processes and periods, the model includes a continuant entity, (ex:object_1), which exists_at a particular temporal region, (ex:some_time). This denotes that the continuant maintains existence at or during a specific time interval, emphasizing persistence or presence within the temporal framework. </li>
+</ul>
+<p><div class="d2"><svg data-d2-version="v0.11.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1258 1533" role="img" aria-label="Diagram"><svg class="d2-096b76b5f82e4573b6f9fe8422226181 d2-svg" width="1258" height="1533" viewBox="-117 -81 1258 1533"><rect x="-117" y="-81" width="1258" height="1533" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style>.d2-096b76b5f82e4573b6f9fe8422226181 .text{font-family:d2-096b76b5f82e4573b6f9fe8422226181-font-regular}@font-face{font-family:d2-096b76b5f82e4573b6f9fe8422226181-font-regular;src:url(data:font/woff2;base64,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)}.d2-096b76b5f82e4573b6f9fe8422226181 .text-bold{font-family:d2-096b76b5f82e4573b6f9fe8422226181-font-bold}@font-face{font-family:d2-096b76b5f82e4573b6f9fe8422226181-font-bold;src:url(data:font/woff2;base64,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)}.shape{shape-rendering:geometricPrecision;stroke-linejoin:round}.connection{stroke-linecap:round;stroke-linejoin:round}.edge-label-wash{fill-opacity:0.86}.d2-096b76b5f82e4573b6f9fe8422226181 .fill-N1{fill:#0A0F25}.d2-096b76b5f82e4573b6f9fe8422226181 .fill-N2{fill:#676C7E}.d2-096b76b5f82e4573b6f9fe8422226181 .fill-N7{fill:#FFFFFF}.d2-096b76b5f82e4573b6f9fe8422226181 .fill-B1{fill:#0D32B2}.d2-096b76b5f82e4573b6f9fe8422226181 .stroke-B1{stroke:#0D32B2}.d2-096b76b5f82e4573b6f9fe8422226181 .stroke-B2{stroke:#0D32B2}.appendix text.text{fill:#0A0F25}</style><defs>
+	<filter id="shadow-filter" width="200%" height="200%" x="-50%" y="-50%">
+		<feGaussianBlur stdDeviation="1.7 " in="SourceGraphic" />
+		<feFlood flood-color="#3d4574" flood-opacity="0.4" result="ShadowFeFlood" in="SourceGraphic" />
+		<feComposite in="ShadowFeFlood" in2="SourceAlpha" operator="in" result="ShadowFeComposite" />
+		<feOffset dx="3" dy="5" result="ShadowFeOffset" in="ShadowFeComposite" />
+		<feBlend in="SourceGraphic" in2="ShadowFeOffset" mode="normal" result="ShadowFeBlend" />
+	</filter>
+</defs><g class="dGJveA=="><g class="shape"><rect x="10" y="20" width="1030" height="587" rx="10" stroke="transparent" fill="transparent" style="stroke-width:1;" /></g></g><g class="YWJveA=="><g class="shape"><rect x="76" y="764" width="864" height="587" rx="10" stroke="transparent" fill="transparent" style="stroke-width:1;" /></g><text x="508" y="751" fill="#0A0F25" class="text fill-N1" style="text-anchor:middle;font-size:28px">___________________________________________________________________________</text></g><g class="dGJveC4mIzM0O2JmbzpvY2N1cnJlbnQmIzM0Ow== bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="650" y="211" width="128" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="714" y="238.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:occurrent</text></g><g class="dGJveC4mIzM0O2JmbzplbnRpdHkmIzM0Ow== bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="530" y="50" width="102" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="581" y="77.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:entity</text></g><g class="dGJveC4mIzM0O2Jmbzpjb250aW51YW50JiMzNDs= bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="40" y="211" width="137" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="108.5" y="238.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:continuant</text></g><g class="dGJveC4mIzM0O2Jmbzpwcm9jZXNzJiMzNDs= bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="897" y="533" width="113" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="953.5" y="560.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:process</text></g><g class="dGJveC4mIzM0O2Jmbzp0ZW1wb3JhbCByZWdpb24mIzM0Ow== bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="360" y="372" width="173" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="446.5" y="399.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:temporal region</text></g><g class="dGJveC4mIzM0O2JmbzpvbmUgZGltZW5zaW9uYWwgdC5yLiYjMzQ7 bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="609" y="533" width="200" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="709" y="560.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:one dimensional t.r.</text></g><g class="dGJveC4mIzM0O2Jmbzp6ZXJvIGRpbWVuc2lvbmFsIHQuci4mIzM0Ow== bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="344" y="533" width="205" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="446.5" y="560.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:zero dimensional t.r.</text></g><g class="YWJveC4mIzM0O2V4OnByb2Nlc3MgMSYjMzQ7 individual"><g class="shape"><rect x="771" y="1277" width="118" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="830" y="1304.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process 1</text></g><g class="YWJveC4mIzM0O2V4OnBlcmlvZCAxJiMzNDs= individual"><g class="shape"><rect x="622" y="1116" width="110" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="677" y="1143.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:period 1</text></g><g class="YWJveC4mIzM0O2V4OnByb2Nlc3MgMiYjMzQ7 individual"><g class="shape"><rect x="792" y="1116" width="118" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="851" y="1143.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process 2</text></g><g class="YWJveC4mIzM0O2V4OnBlcmlvZCAyJiMzNDs= individual"><g class="shape"><rect x="443" y="955" width="110" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="498" y="982.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:period 2</text></g><g class="YWJveC4mIzM0O2V4OnN0YXJ0JiMzNDs= individual"><g class="shape"><rect x="482" y="794" width="87" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="525.5" y="821.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:start</text></g><g class="YWJveC4mIzM0O2V4OmVuZCYjMzQ7 individual"><g class="shape"><rect x="335" y="794" width="79" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="374.5" y="821.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:end</text></g><g class="YWJveC4mIzM0O2V4Om9iamVjdCAxJiMzNDs= individual"><g class="shape"><rect x="106" y="955" width="108" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="160" y="982.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:object 1</text></g><g class="YWJveC4mIzM0O2V4OnNvbWUgdGltZSYjMzQ7 individual"><g class="shape"><rect x="149" y="794" width="126" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="212" y="821.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:some time</text></g><g class="dGJveC4oJiMzNDtiZm86b2NjdXJyZW50JiMzNDsgLSZndDsgJiMzNDtiZm86ZW50aXR5JiMzNDspWzBd"><marker id="mk-2655505026-1bs1sx6_" markerWidth="10" markerHeight="12" refX="7.75" refY="6" viewBox="0 0 10 12" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,6 0,12" fill="#0D32B2" class="connection fill-B1" stroke-width="1.5" /></marker><path d="M 713.75 210 C 713.75 164.300003 694.549988 140.699997 620.305889 95.070807" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="642" y="127" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="689.5" y="142" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdfs:subClassOf</text></g><g class="dGJveC4oJiMzNDtiZm86Y29udGludWFudCYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOmVudGl0eSYjMzQ7KVswXQ=="><path d="M 108.5 210 C 108.5 164.300003 192.699997 138.139008 526.542701 81.202363" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="247" y="110" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="294.5" y="125" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdfs:subClassOf</text></g><g class="dGJveC4oJiMzNDtiZm86cHJvY2VzcyYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOm9jY3VycmVudCYjMzQ7KVswXQ=="><path d="M 953.25 532 C 953.25 486.299988 953.25 458.399994 953.25 434.25 C 953.25 410.100006 918.25 301.700012 781.092784 255.458425" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="885" y="334" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="932.5" y="349" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdfs:subClassOf</text></g><g class="dGJveC4oJiMzNDtiZm86dGVtcG9yYWwgcmVnaW9uJiMzNDsgLSZndDsgJiMzNDtiZm86b2NjdXJyZW50JiMzNDspWzBd"><path d="M 446 371 C 446 325.299988 486.75 301.247986 646.877041 253.104771" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="475" y="280" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="522.5" y="295" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdfs:subClassOf</text></g><g class="dGJveC4oJiMzNDtiZm86b25lIGRpbWVuc2lvbmFsIHQuci4mIzM0OyAtJmd0OyAmIzM0O2Jmbzp0ZW1wb3JhbCByZWdpb24mIzM0OylbMF0="><path d="M 708.5 532 C 708.5 486.299988 670.700012 462.700012 522.363709 416.393962" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="591" y="442" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="638.5" y="457" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdfs:subClassOf</text></g><g class="dGJveC4oJiMzNDtiZm86emVybyBkaW1lbnNpb25hbCB0LnIuJiMzNDsgLSZndDsgJiMzNDtiZm86dGVtcG9yYWwgcmVnaW9uJiMzNDspWzBd"><path d="M 446 532 C 446 486.299988 446 462.700012 446 418.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="399" y="464" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="446.5" y="479" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdfs:subClassOf</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIDEmIzM0OyAtJmd0OyAmIzM0O2V4OnBlcmlvZCAxJiMzNDspWzBd"><path d="M 787.17288 1276.800892 C 698.900024 1230.300049 676.5 1206.699951 676.5 1162.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="620" y="1225" width="177" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="708.5" y="1240" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:occupies_temporal_region</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIDImIzM0OyAtJmd0OyAmIzM0O2V4OnBlcmlvZCAyJiMzNDspWzBd"><g mask="url(#d2-096b76b5f82e4573b6f9fe8422226181-cg7)"><path d="M 795.614808 1115.924463 C 683.400024 1069.300049 632.400024 1045.699951 544.659336 999.888501" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /></g><rect x="579" y="1051" width="177" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="667.5" y="1066" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:occupies_remporal_region</text></g><g class="YWJveC4oJiMzNDtleDpwZXJpb2QgMiYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6c3RhcnQmIzM0OylbMF0="><path d="M 506.459797 954.072209 C 521.200012 908.299988 525 884.700012 525 840.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="461" y="887" width="123" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="522.5" y="902" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:has_first_instant</text></g><g class="YWJveC4oJiMzNDtleDpwZXJpb2QgMiYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6ZW5kJiMzNDspWzBd"><path d="M 463.245529 954.677624 C 392.5 908.299988 374.5 884.700012 374.5 840.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="336" y="900" width="121" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="396.5" y="915" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:has_last_instant</text></g><g class="YWJveC4oJiMzNDtleDpwZXJpb2QgMSYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cGVyaW9kIDImIzM0OylbMF0="><path d="M 620.028884 1126.754049 C 342.098999 1071.409058 306.450012 1045.300049 440.424401 997.507963" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="303" y="1070" width="172" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="389" y="1085" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:proper_temporal_part_of</text></g><g class="YWJveC4oJiMzNDtleDpvYmplY3QgMSYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6c29tZSB0aW1lJiMzNDspWzBd"><path d="M 175.296934 954.229214 C 204.100006 908.299988 211.5 884.700012 211.5 840.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="170" y="890" width="74" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="207" y="905" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:existsAt</text></g><g class="KGFib3guJiMzNDtleDpwcm9jZXNzIDEmIzM0OyAtJmd0OyB0Ym94LiYjMzQ7YmZvOnByb2Nlc3MmIzM0OylbMF0="><path d="M 871.054675 1276.759849 C 952.950012 1230.300049 973.75 1202.400024 973.75 1178.25 C 973.75 1154.099976 973.75 1121.900024 973.75 1097.75 C 973.75 1073.599976 973.75 1041.400024 973.75 1017.25 C 973.75 993.099976 973.75 960.900024 973.75 936.75 C 973.75 912.599976 973.75 880.400024 973.75 856.25 C 973.75 832.099976 973.75 801.599976 973.75 780 C 973.75 758.400024 973.75 732.299988 973.75 714.75 C 973.75 697.200012 970.950012 617 960.558891 579.888892" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="948" y="944" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="974" y="959" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpwcm9jZXNzIDImIzM0OyAtJmd0OyB0Ym94LiYjMzQ7YmZvOnByb2Nlc3MmIzM0OylbMF0="><path d="M 865.57715 1115.248672 C 895.950012 1069.300049 903.75 1041.400024 903.75 1017.25 C 903.75 993.099976 903.75 960.900024 903.75 936.75 C 903.75 912.599976 903.75 880.400024 903.75 856.25 C 903.75 832.099976 903.75 801.599976 903.75 780 C 903.75 758.400024 903.75 732.299988 903.75 714.75 C 903.75 697.200012 910.549988 617 936.063069 579.480779" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="878" y="837" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="904" y="852" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpwZXJpb2QgMSYjMzQ7IC0mZ3Q7IHRib3guJiMzNDtiZm86b25lIGRpbWVuc2lvbmFsIHQuci4mIzM0OylbMF0="><path d="M 707.951824 1115.602437 C 769.950012 1069.300049 785.75 1041.400024 785.75 1017.25 C 785.75 993.099976 785.75 960.900024 785.75 936.75 C 785.75 912.599976 785.75 880.400024 785.75 856.25 C 785.75 832.099976 785.75 801.599976 785.75 780 C 785.75 758.400024 785.75 732.299988 785.75 714.75 C 785.75 697.200012 774.950012 617 733.951282 579.038224" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="760" y="844" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="786" y="859" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpwZXJpb2QgMiYjMzQ7IC0mZ3Q7IHRib3guJiMzNDtiZm86b25lIGRpbWVuc2lvbmFsIHQuci4mIzM0OylbMF0="><path d="M 535.774253 954.708622 C 610.5 908.299988 629.5 880.400024 629.5 856.25 C 629.5 832.099976 629.5 801.599976 629.5 780 C 629.5 758.400024 629.5 732.299988 629.5 714.75 C 629.5 697.200012 640.5 617 682.28018 579.018018" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="604" y="770" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="630" y="785" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpzb21lIHRpbWUmIzM0OyAtJmd0OyB0Ym94LiYjMzQ7YmZvOnRlbXBvcmFsIHJlZ2lvbiYjMzQ7KVswXQ=="><path d="M 211.5 792.5 C 211.5 754 211.5 732.299988 211.5 714.75 C 211.5 697.200012 211.5 673.799988 211.5 656.25 C 211.5 638.700012 211.5 612.599976 211.5 591 C 211.5 569.400024 245.300003 462.700012 377.667642 416.488812" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="190" y="544" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="216" y="559" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpvYmplY3QgMSYjMzQ7IC0mZ3Q7IHRib3guJiMzNDtiZm86Y29udGludWFudCYjMzQ7KVswXQ=="><path d="M 144.703067 954.229214 C 115.900002 908.299988 108.5 880.400024 108.5 856.25 C 108.5 832.099976 108.5 801.599976 108.5 780 C 108.5 758.400024 108.5 732.299988 108.5 714.75 C 108.5 697.200012 108.5 673.799988 108.5 656.25 C 108.5 638.700012 108.5 612.599976 108.5 591 C 108.5 569.400024 108.5 538.900024 108.5 514.75 C 108.5 490.600006 108.5 458.399994 108.5 434.25 C 108.5 410.100006 108.5 301.700012 108.5 257.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="83" y="599" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="109" y="614" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpzdGFydCYjMzQ7IC0mZ3Q7IHRib3guJiMzNDtiZm86emVybyBkaW1lbnNpb25hbCB0LnIuJiMzNDspWzBd"><path d="M 525 792.5 C 525 754 525 732.299988 525 714.75 C 525 697.200012 514 617 472.21982 579.018018" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="496" y="665" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="522" y="680" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDplbmQmIzM0OyAtJmd0OyB0Ym94LiYjMzQ7YmZvOnplcm8gZGltZW5zaW9uYWwgdC5yLiYjMzQ7KVswXQ=="><path d="M 374.5 792.5 C 374.5 754 374.5 732.299988 374.5 714.75 C 374.5 697.200012 384.5 617 422.37868 579.12132" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2655505026-1bs1sx6_)" mask="url(#d2-096b76b5f82e4573b6f9fe8422226181)" /><rect x="351" y="667" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="377" y="682" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><mask id="d2-096b76b5f82e4573b6f9fe8422226181" maskUnits="userSpaceOnUse" x="-117" y="-81" width="1258" height="1533"><rect x="-117" y="-81" width="1258" height="1533" fill="white" /><rect x="643" y="128" width="93" height="19" fill="black" /><rect x="248" y="111" width="93" height="19" fill="black" /><rect x="886" y="335" width="93" height="19" fill="black" /><rect x="476" y="281" width="93" height="19" fill="black" /><rect x="592" y="443" width="93" height="19" fill="black" /><rect x="400" y="465" width="93" height="19" fill="black" /><rect x="621" y="1226" width="175" height="19" fill="black" /><rect x="580" y="1052" width="175" height="19" fill="black" /><rect x="462" y="888" width="121" height="19" fill="black" /><rect x="337" y="901" width="119" height="19" fill="black" /><rect x="304" y="1071" width="170" height="19" fill="black" /><rect x="171" y="891" width="72" height="19" fill="black" /><rect x="949" y="945" width="50" height="19" fill="black" /><rect x="879" y="838" width="50" height="19" fill="black" /><rect x="761" y="845" width="50" height="19" fill="black" /><rect x="605" y="771" width="50" height="19" fill="black" /><rect x="191" y="545" width="50" height="19" fill="black" /><rect x="84" y="600" width="50" height="19" fill="black" /><rect x="497" y="666" width="50" height="19" fill="black" /><rect x="352" y="668" width="50" height="19" fill="black" /></mask><mask id="d2-096b76b5f82e4573b6f9fe8422226181-cg7" maskUnits="userSpaceOnUse" x="-117" y="-81" width="1258" height="1533"><rect x="-117" y="-81" width="1258" height="1533" fill="white" /><circle cx="737.903794" cy="1091.61328" r="5" fill="black" /></mask></svg></svg></div>
+<div class="highlight"><pre><span></span><code>@prefix : &lt;https://w3id.org/pmd/co/test#&gt; .
+@prefix ex: &lt;https://www.example.org/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix xml: &lt;http://www.w3.org/XML/1998/namespace&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@base &lt;https://w3id.org/pmd/co/test#&gt; .
+
+@prefix process: &lt;http://purl.obolibrary.org/obo/BFO_0000015&gt;  . #Class
+@prefix continuant: &lt;http://purl.obolibrary.org/obo/BFO_0000002&gt; .  #Class
+@prefix temporal_region: &lt;http://purl.obolibrary.org/obo/BFO_0000008&gt; . #Class
+@prefix one-dimensional_temporal_region: &lt;http://purl.obolibrary.org/obo/BFO_0000038&gt; . #Class
+@prefix zero-dimensional_temporal_region: &lt;http://purl.obolibrary.org/obo/BFO_0000148&gt; . #Class
+
+@prefix occupies_temporal_region: &lt;http://purl.obolibrary.org/obo/BFO_0000199&gt; . #ObjectProperty
+@prefix proper_temporal_part_of: &lt;http://purl.obolibrary.org/obo/BFO_0000136&gt; . #ObjectProperty
+@prefix has_first_instant: &lt;http://purl.obolibrary.org/obo/BFO_0000222&gt; . #ObjectProperty
+@prefix has_last_instant: &lt;http://purl.obolibrary.org/obo/BFO_0000224&gt; . #ObjectProperty
+@prefix exists_at: &lt;http://purl.obolibrary.org/obo/BFO_0000108&gt; . #ObjectProperty
+
+&lt;https://w3id.org/pmd/co/test/shape/temporal_region&gt; rdf:type owl:Ontology .
+
+ex:process_1 a process: .
+ex:process_2 a process: .
+ex:period_1 a one-dimensional_temporal_region: .
+ex:period_2 a one-dimensional_temporal_region: . 
+ex:some_time a temporal_region: .
+ex:object_1 a continuant: .
+ex:start a zero-dimensional_temporal_region: .
+ex:end a zero-dimensional_temporal_region: .
+
+ex:process_1 occupies_temporal_region: ex:period_1 . 
+ex:process_2 occupies_temporal_region: ex:period_2 .
+ex:period_2 has_first_instant: ex:start . 
+ex:period_2 has_last_instant: ex:end .
+ex:period_1 proper_temporal_part_of: ex:period_2 .
+ex:object_1 exists_at: ex:some_time .
+</code></pre></div>
+(see folder <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/temporal%20region">patterns/temporal region</a>)</p>
+<hr />
+<h2 id="pattern-2-process-chain">Pattern 2 - Process Chain</h2>
+<ul>
+<li><strong>Purpose</strong>: Represent processes, consisting of simultaneous and serial subprocesses. </li>
+<li><strong>Description</strong>: This graph describes a structured process chain that organizes several interrelated process steps within a defined sequence. The graph defines relationships among processes using temporal and structural object properties.
+At the highest level, there is a parent process (ex:process_parent), which serves as the overarching workflow. This process begins with (ex:process_step1) and concludes with (ex:process_step3), as indicated by the starts_with and ends_with relationships. The parent process is composed of several parts — specifically (ex:process_step1), (ex:process_step2a), (ex:process_step2b), and (ex:process_step3) — through the has_part property, defining the hierarchical structure of the process.
+The sequence begins with (ex:process_step1), which acts as the initial phase. This step precedes (ex:process_step2a), (ex:process_step2b), and (ex:process_step3), establishing it as the starting point from which subsequent processes emerge. Among the intermediate steps, (ex:process_step2a) and (ex:process_step2b) are connected not only sequentially but also through simultaneity: (ex:process_step2a) is defined as simultaneous_with (ex:process_step2b), indicating that they occur at the same time within the overall process.
+Finally, both (ex:process_step2a) and (ex:process_step2b) lead to (ex:process_step3), the final step of the chain. This closing process represents the conclusion of the overall workflow, marking the endpoint of the structured and partially parallel sequence defined in the RDF model.</li>
+</ul>
+<div class="d2"><svg data-d2-version="v0.11.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1250 1211" role="img" aria-label="Diagram"><svg class="d2-3df51bafa9364296ac96358a8b4a3902 d2-svg" width="1250" height="1211" viewBox="-207 -81 1250 1211"><rect x="-207" y="-81" width="1250" height="1211" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style>.d2-3df51bafa9364296ac96358a8b4a3902 .text{font-family:d2-3df51bafa9364296ac96358a8b4a3902-font-regular}@font-face{font-family:d2-3df51bafa9364296ac96358a8b4a3902-font-regular;src:url(data:font/woff2;base64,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)}.d2-3df51bafa9364296ac96358a8b4a3902 .text-bold{font-family:d2-3df51bafa9364296ac96358a8b4a3902-font-bold}@font-face{font-family:d2-3df51bafa9364296ac96358a8b4a3902-font-bold;src:url(data:font/woff2;base64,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)}.shape{shape-rendering:geometricPrecision;stroke-linejoin:round}.connection{stroke-linecap:round;stroke-linejoin:round}.edge-label-wash{fill-opacity:0.86}.d2-3df51bafa9364296ac96358a8b4a3902 .fill-N1{fill:#0A0F25}.d2-3df51bafa9364296ac96358a8b4a3902 .fill-N2{fill:#676C7E}.d2-3df51bafa9364296ac96358a8b4a3902 .fill-N7{fill:#FFFFFF}.d2-3df51bafa9364296ac96358a8b4a3902 .fill-B1{fill:#0D32B2}.d2-3df51bafa9364296ac96358a8b4a3902 .stroke-B1{stroke:#0D32B2}.d2-3df51bafa9364296ac96358a8b4a3902 .stroke-B2{stroke:#0D32B2}.appendix text.text{fill:#0A0F25}</style><defs>
+	<filter id="shadow-filter" width="200%" height="200%" x="-50%" y="-50%">
+		<feGaussianBlur stdDeviation="1.7 " in="SourceGraphic" />
+		<feFlood flood-color="#3d4574" flood-opacity="0.4" result="ShadowFeFlood" in="SourceGraphic" />
+		<feComposite in="ShadowFeFlood" in2="SourceAlpha" operator="in" result="ShadowFeComposite" />
+		<feOffset dx="3" dy="5" result="ShadowFeOffset" in="ShadowFeComposite" />
+		<feBlend in="SourceGraphic" in2="ShadowFeOffset" mode="normal" result="ShadowFeBlend" />
+	</filter>
+</defs><g class="dGJveA=="><g class="shape"><rect x="712" y="20" width="188" height="265" rx="10" stroke="transparent" fill="transparent" style="stroke-width:1;" /></g></g><g class="YWJveA=="><g class="shape"><rect x="27" y="442" width="781" height="587" rx="10" stroke="transparent" fill="transparent" style="stroke-width:1;" /></g><text x="417.5" y="429" fill="#0A0F25" class="text fill-N1" style="text-anchor:middle;font-size:28px">___________________________________________________________________________</text></g><g class="dGJveC4mIzM0O2Jmbzpwcm9jZXNzJiMzNDs= bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="750" y="211" width="113" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="806.5" y="238.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:process</text></g><g class="dGJveC4mIzM0O2JmbzpvY2N1cnJlbnQmIzM0Ow== bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="742" y="50" width="128" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="806" y="77.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:occurrent</text></g><g class="YWJveC4mIzM0O2V4OnByb2Nlc3MgcGFyZW50JiMzNDs= individual"><g class="shape"><rect x="406" y="955" width="158" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="485" y="982.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process parent</text></g><g class="YWJveC4mIzM0O2V4OnByb2Nlc3Mgc3RlcDEmIzM0Ow== individual"><g class="shape"><rect x="345" y="794" width="149" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="419.5" y="821.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process step1</text></g><g class="YWJveC4mIzM0O2V4OnByb2Nlc3Mgc3RlcDMmIzM0Ow== individual"><g class="shape"><rect x="100" y="472" width="149" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="174.5" y="499.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process step3</text></g><g class="YWJveC4mIzM0O2V4OnByb2Nlc3Mgc3RlcDJhJiMzNDs= individual"><g class="shape"><rect x="413" y="633" width="157" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="491.5" y="660.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process step2a</text></g><g class="YWJveC4mIzM0O2V4OnByb2Nlc3Mgc3RlcDJiJiMzNDs= individual"><g class="shape"><rect x="551" y="472" width="158" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="630" y="499.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process step2b</text></g><g class="dGJveC4oJiMzNDtiZm86cHJvY2VzcyYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOm9jY3VycmVudCYjMzQ7KVswXQ=="><marker id="mk-2013006144-1bs1sx6_" markerWidth="10" markerHeight="12" refX="7.75" refY="6" viewBox="0 0 10 12" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,6 0,12" fill="#0D32B2" class="connection fill-B1" stroke-width="1.5" /></marker><path d="M 806 210 C 806 164.300003 806 140.699997 806 96.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="759" y="142" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="806.5" y="157" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdfs:subClassOf</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHBhcmVudCYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMSYjMzQ7KVswXQ=="><path d="M 481.048455 954.013602 C 474.850006 908.299988 465.450012 884.700012 435.904299 840.002657" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="426" y="882" width="85" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="468.5" y="897" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:starts_with</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHBhcmVudCYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMyYjMzQ7KVswXQ=="><g mask="url(#d2-3df51bafa9364296ac96358a8b4a3902-cg2)"><path d="M 426.852863 954.954099 C 307.450012 908.299988 277.25 880.400024 277.25 856.25 C 277.25 832.099976 277.25 799.900024 277.25 775.75 C 277.25 751.599976 277.25 719.400024 277.25 695.25 C 277.25 671.099976 262.649994 562.700012 206.583222 517.385756" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /></g><rect x="237" y="758" width="81" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="277.5" y="773" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:ends_with</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHBhcmVudCYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMSYjMzQ7KVsxXQ=="><path d="M 451.013099 954.651428 C 383.450012 908.299988 374.049988 884.700012 403.595701 840.002657" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="350" y="898" width="69" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="384.5" y="913" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:has part</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHBhcmVudCYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMmEmIzM0OylbMF0="><g mask="url(#d2-3df51bafa9364296ac96358a8b4a3902-cg4)"><path d="M 511.14005 954.525174 C 565.200012 908.299988 579 880.400024 579 856.25 C 579 832.099976 566.599976 723.700012 519.173246 678.568091" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /></g><rect x="543" y="809" width="69" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="577.5" y="824" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:has part</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHBhcmVudCYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMmImIzM0OylbMF0="><g mask="url(#d2-3df51bafa9364296ac96358a8b4a3902-cg5)"><path d="M 558.68383 955.059396 C 710.849976 908.299988 749.25 880.400024 749.25 856.25 C 749.25 832.099976 749.25 799.900024 749.25 775.75 C 749.25 751.599976 749.25 719.400024 749.25 695.25 C 749.25 671.099976 732.049988 562.700012 665.723803 517.197145" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /></g><rect x="715" y="773" width="69" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="749.5" y="788" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:has part</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHBhcmVudCYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMyYjMzQ7KVsxXQ=="><g mask="url(#d2-3df51bafa9364296ac96358a8b4a3902-cg6)"><path d="M 404.047493 956.25853 C 218.899002 908.526001 172.25 880.400024 172.25 856.25 C 172.25 832.099976 172.25 799.900024 172.25 775.75 C 172.25 751.599976 172.25 719.400024 172.25 695.25 C 172.25 671.099976 172.649994 562.700012 174.148363 518.498278" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /></g><rect x="138" y="811" width="69" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="172.5" y="826" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:has part</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHN0ZXAxJiMzNDsgLSZndDsgJiMzNDtleDpwcm9jZXNzIHN0ZXAyYSYjMzQ7KVswXQ=="><path d="M 419.75 793 C 419.75 747.299988 430.149994 723.700012 469.766397 678.750627" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="388" y="718" width="81" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="428.5" y="733" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:precedes</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHN0ZXAxJiMzNDsgLSZndDsgJiMzNDtleDpwcm9jZXNzIHN0ZXAyYiYjMzQ7KVswXQ=="><g mask="url(#d2-3df51bafa9364296ac96358a8b4a3902-cg8)"><path d="M 488.424609 794.030436 C 630.200012 747.299988 666 719.400024 666 695.25 C 666 671.099976 660.799988 562.700012 641.209774 518.245259" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /></g><rect x="626" y="703" width="81" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="666.5" y="718" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:precedes</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHN0ZXAxJiMzNDsgLSZndDsgJiMzNDtleDpwcm9jZXNzIHN0ZXAzJiMzNDspWzBd"><g mask="url(#d2-3df51bafa9364296ac96358a8b4a3902-cg9)"><path d="M 343.299307 796.11857 C 159.149002 747.700012 112.75 719.400024 112.75 695.25 C 112.75 671.099976 121.75 562.700012 155.930653 517.885367" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /></g><rect x="85" y="717" width="81" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="125.5" y="732" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:precedes</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHN0ZXAyYSYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMyYjMzQ7KVswXQ=="><path d="M 411.775132 640.22657 C 128.449005 587.700012 74.050003 562.700012 138.795054 517.224308" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="161" y="591" width="81" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="201.5" y="606" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:precedes</text></g><g class="YWJveC4oJiMzNDtleDpwcm9jZXNzIHN0ZXAyYSYjMzQ7IC0mZ3Q7ICYjMzQ7ZXg6cHJvY2VzcyBzdGVwMmImIzM0OylbMF0="><path d="M 491.75 632 C 491.75 586.299988 511.549988 562.700012 588.172939 517.035824" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="453" y="549" width="129" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="517.5" y="564" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:simultaneous_with</text></g><g class="KGFib3guJiMzNDtleDpwcm9jZXNzIHBhcmVudCYjMzQ7IC0mZ3Q7IHRib3guJiMzNDtiZm86cHJvY2VzcyYjMzQ7KVswXQ=="><path d="M 565.971255 961.062735 C 825.700012 909.471008 891 880.400024 891 856.25 C 891 832.099976 891 799.900024 891 775.75 C 891 751.599976 891 719.400024 891 695.25 C 891 671.099976 891 638.900024 891 614.75 C 891 590.599976 891 558.400024 891 534.25 C 891 510.100006 891 479.600006 891 458 C 891 436.399994 891 410.299988 891 392.75 C 891 375.200012 879.200012 295 834.288687 256.939565" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="865" y="715" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="891" y="730" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpwcm9jZXNzIHN0ZXAxJiMzNDsgLSZndDsgdGJveC4mIzM0O2Jmbzpwcm9jZXNzJiMzNDspWzBd"><path d="M 495.724415 801.78511 C 778.849976 748.812012 850 719.400024 850 695.25 C 850 671.099976 850 638.900024 850 614.75 C 850 590.599976 850 558.400024 850 534.25 C 850 510.100006 850 479.600006 850 458 C 850 436.399994 850 410.299988 850 392.75 C 850 375.200012 843.799988 295 820.580818 257.549708" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="824" y="656" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="850" y="671" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpwcm9jZXNzIHN0ZXAyYSYjMzQ7IC0mZ3Q7IHRib3guJiMzNDtiZm86cHJvY2VzcyYjMzQ7KVswXQ=="><path d="M 571.703924 634.71207 C 761.25 586.616028 809 558.400024 809 534.25 C 809 510.100006 809 479.600006 809 458 C 809 436.399994 809 410.299988 809 392.75 C 809 375.200012 808.599976 295 807.119902 257.997603" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="783" y="522" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="809" y="537" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpwcm9jZXNzIHN0ZXAyYiYjMzQ7IC0mZ3Q7IHRib3guJiMzNDtiZm86cHJvY2VzcyYjMzQ7KVswXQ=="><path d="M 630 470.5 C 630 432 630 410.299988 630 392.75 C 630 375.200012 654.400024 295 749.224085 256.13767" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="617" y="320" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="643" y="335" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KGFib3guJiMzNDtleDpwcm9jZXNzIHN0ZXAzJiMzNDsgLSZndDsgdGJveC4mIzM0O2Jmbzpwcm9jZXNzJiMzNDspWzBd"><path d="M 174.75 470.5 C 174.75 432 174.75 410.299988 174.75 392.75 C 174.75 375.200012 289.700012 291.888 746.519326 239.783971" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-2013006144-1bs1sx6_)" mask="url(#d2-3df51bafa9364296ac96358a8b4a3902)" /><rect x="375" y="269" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="401" y="284" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><mask id="d2-3df51bafa9364296ac96358a8b4a3902" maskUnits="userSpaceOnUse" x="-207" y="-81" width="1250" height="1211"><rect x="-207" y="-81" width="1250" height="1211" fill="white" /><rect x="760" y="143" width="93" height="19" fill="black" /><rect x="427" y="883" width="83" height="19" fill="black" /><rect x="238" y="759" width="79" height="19" fill="black" /><rect x="351" y="899" width="67" height="19" fill="black" /><rect x="544" y="810" width="67" height="19" fill="black" /><rect x="716" y="774" width="67" height="19" fill="black" /><rect x="139" y="812" width="67" height="19" fill="black" /><rect x="389" y="719" width="79" height="19" fill="black" /><rect x="627" y="704" width="79" height="19" fill="black" /><rect x="86" y="718" width="79" height="19" fill="black" /><rect x="162" y="592" width="79" height="19" fill="black" /><rect x="454" y="550" width="127" height="19" fill="black" /><rect x="866" y="716" width="50" height="19" fill="black" /><rect x="825" y="657" width="50" height="19" fill="black" /><rect x="784" y="523" width="50" height="19" fill="black" /><rect x="618" y="321" width="50" height="19" fill="black" /><rect x="376" y="270" width="50" height="19" fill="black" /></mask><mask id="d2-3df51bafa9364296ac96358a8b4a3902-cg2" maskUnits="userSpaceOnUse" x="-207" y="-81" width="1250" height="1211"><rect x="-207" y="-81" width="1250" height="1211" fill="white" /><circle cx="261.588072" cy="610.034122" r="5" fill="black" /><circle cx="277.25" cy="777.903004" r="5" fill="black" /></mask><mask id="d2-3df51bafa9364296ac96358a8b4a3902-cg4" maskUnits="userSpaceOnUse" x="-207" y="-81" width="1250" height="1211"><rect x="-207" y="-81" width="1250" height="1211" fill="white" /><circle cx="569.736094" cy="787.469342" r="5" fill="black" /><circle cx="564.569452" cy="766.808362" r="5" fill="black" /></mask><mask id="d2-3df51bafa9364296ac96358a8b4a3902-cg5" maskUnits="userSpaceOnUse" x="-207" y="-81" width="1250" height="1211"><rect x="-207" y="-81" width="1250" height="1211" fill="white" /><circle cx="722.900126" cy="590.683373" r="5" fill="black" /><circle cx="749.25" cy="746.493082" r="5" fill="black" /></mask><mask id="d2-3df51bafa9364296ac96358a8b4a3902-cg6" maskUnits="userSpaceOnUse" x="-207" y="-81" width="1250" height="1211"><rect x="-207" y="-81" width="1250" height="1211" fill="white" /><circle cx="172.25" cy="742.431535" r="5" fill="black" /><circle cx="172.940613" cy="586.773412" r="5" fill="black" /></mask><mask id="d2-3df51bafa9364296ac96358a8b4a3902-cg8" maskUnits="userSpaceOnUse" x="-207" y="-81" width="1250" height="1211"><rect x="-207" y="-81" width="1250" height="1211" fill="white" /><circle cx="660.53031" cy="610.641252" r="5" fill="black" /></mask><mask id="d2-3df51bafa9364296ac96358a8b4a3902-cg9" maskUnits="userSpaceOnUse" x="-207" y="-81" width="1250" height="1211"><rect x="-207" y="-81" width="1250" height="1211" fill="white" /><circle cx="132.143826" cy="569.575176" r="5" fill="black" /></mask></svg></svg></div>
+<div class="highlight"><pre><span></span><code>@prefix : &lt;https://w3id.org/pmd/co/test#&gt; .
+@prefix ex: &lt;https://www.example.org/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix xml: &lt;http://www.w3.org/XML/1998/namespace&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@base &lt;https://w3id.org/pmd/co/test#&gt; .
+
+@prefix process: &lt;http://purl.obolibrary.org/obo/BFO_0000015&gt;  . #Class
+
+@prefix has_part: &lt;http://purl.obolibrary.org/obo/BFO_0000051&gt; . #ObjectProperty 
+@prefix precedes: &lt;http://purl.obolibrary.org/obo/BFO_0000063&gt; . #ObjectProperty
+@prefix starts_with: &lt;http://purl.obolibrary.org/obo/RO_0002224&gt; . #ObjectProperty
+@prefix ends_with: &lt;http://purl.obolibrary.org/obo/RO_0002230&gt; . #ObjectProperty
+@prefix simultaneous_with: &lt;http://purl.obolibrary.org/obo/RO_0002082&gt; . #ObjectProperty
+
+&lt;https://w3id.org/pmd/co/test/shape/process_chain&gt; rdf:type owl:Ontology .
+
+ex:process_parent a process: .
+ex:process_step1 a process: .
+ex:process_step2a a process: .
+ex:process_step2b a process: .
+ex:process_step3 a process: .
+
+
+ex:process_parent starts_with: ex:process_step1 .
+ex:process_parent ends_with: ex:process_step3 .
+ex:process_parent has_part: ex:process_step1, ex:process_step2a, ex:process_step2b, ex:process_step3 .
+
+ex:process_step1 precedes: ex:process_step2a, ex:process_step2b, ex:process_step3 .
+
+ex:process_step2a precedes: ex:process_step3 .
+ex:process_step2a simultaneous_with: ex:process_step2b .
+</code></pre></div>
+<p>(see folder <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/process%20chain">patterns/process chain</a>)</p>
+<hr />
+<h2 id="pattern-3-process-inputs-and-outputs">Pattern 3 - Process Inputs and Outputs</h2>
+<ul>
+<li><strong>Purpose</strong>: Describes how to represent inputs and outputs for planned processes typically involving material entities or information-bearing entities.</li>
+<li><strong>Description</strong>: A planned process with possibility of multiple inputs and outputs, e.g., testing properties of a metallic sample, or transforming a piece of material into another product.</li>
+<li><strong>Further notes</strong>: There are also the properties <a href="http://purl.obolibrary.org/obo/RO_0002233">has input</a> and <a href="http://purl.obolibrary.org/obo/RO_0002234">has output</a> from RO. It is intended to use the OBI <a href="http://purl.obolibrary.org/obo/OBI_0000293">has specified input</a> and <a href="http://purl.obolibrary.org/obo/OBI_0000299">has specified output</a> on <a href="http://purl.obolibrary.org/obo/OBI_0000011">planned processes</a> (as also indicated by the domain of those) and the RO variant on other kinds of processes.  </li>
+</ul>
+<div class="d2"><svg data-d2-version="v0.11.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1066 890" role="img" aria-label="Diagram"><svg class="d2-b986c7aecd4a4100aacabd8dfadf5741 d2-svg" width="1066" height="890" viewBox="-101 -101 1066 890"><rect x="-101" y="-101" width="1066" height="890" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style>.d2-b986c7aecd4a4100aacabd8dfadf5741 .text{font-family:d2-b986c7aecd4a4100aacabd8dfadf5741-font-regular}@font-face{font-family:d2-b986c7aecd4a4100aacabd8dfadf5741-font-regular;src:url(data:font/woff2;base64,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)}.d2-b986c7aecd4a4100aacabd8dfadf5741 .text-bold{font-family:d2-b986c7aecd4a4100aacabd8dfadf5741-font-bold}@font-face{font-family:d2-b986c7aecd4a4100aacabd8dfadf5741-font-bold;src:url(data:font/woff2;base64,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)}.shape{shape-rendering:geometricPrecision;stroke-linejoin:round}.connection{stroke-linecap:round;stroke-linejoin:round}.edge-label-wash{fill-opacity:0.86}.d2-b986c7aecd4a4100aacabd8dfadf5741 .fill-N1{fill:#0A0F25}.d2-b986c7aecd4a4100aacabd8dfadf5741 .fill-N2{fill:#676C7E}.d2-b986c7aecd4a4100aacabd8dfadf5741 .fill-N7{fill:#FFFFFF}.d2-b986c7aecd4a4100aacabd8dfadf5741 .fill-B1{fill:#0D32B2}.d2-b986c7aecd4a4100aacabd8dfadf5741 .stroke-B1{stroke:#0D32B2}.d2-b986c7aecd4a4100aacabd8dfadf5741 .stroke-B2{stroke:#0D32B2}.appendix text.text{fill:#0A0F25}</style><defs>
+	<filter id="shadow-filter" width="200%" height="200%" x="-50%" y="-50%">
+		<feGaussianBlur stdDeviation="1.7 " in="SourceGraphic" />
+		<feFlood flood-color="#3d4574" flood-opacity="0.4" result="ShadowFeFlood" in="SourceGraphic" />
+		<feComposite in="ShadowFeFlood" in2="SourceAlpha" operator="in" result="ShadowFeComposite" />
+		<feOffset dx="3" dy="5" result="ShadowFeOffset" in="ShadowFeComposite" />
+		<feBlend in="SourceGraphic" in2="ShadowFeOffset" mode="normal" result="ShadowFeBlend" />
+	</filter>
+</defs><g class="JiMzNDtleDpwcm9jZXNzIDEmIzM0Ow== individual"><g class="shape"><rect x="600" y="644" width="118" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="659" y="671.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process 1</text></g><g class="JiMzNDtleDpvYmplY3QxJiMzNDs= individual"><g class="shape"><rect x="759" y="483" width="105" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="811.5" y="510.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:object1</text></g><g class="JiMzNDtleDpvYmplY3QyJiMzNDs= individual"><g class="shape"><rect x="594" y="483" width="105" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="646.5" y="510.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:object2</text></g><g class="JiMzNDtleDpwcm9jZXNzIDImIzM0Ow== individual"><g class="shape"><rect x="244" y="644" width="118" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="303" y="671.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process 2</text></g><g class="JiMzNDtleDpvYmplY3QzJiMzNDs= individual"><g class="shape"><rect x="238" y="483" width="105" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="290.5" y="510.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:object3</text></g><g class="JiMzNDtwbWQ6bWFudWZhY3R1cmluZyBwcm9jZXNzJiMzNDs= pmdclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="139" y="322" width="230" height="44" rx="5" stroke="#0D32B2" fill="#7777BB" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="254" y="349.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">pmd:manufacturing process</text></g><g class="JiMzNDtwbWQ6Y29hdGluZyBwcm9jZXNzJiMzNDs= pmdclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="0" y="483" width="178" height="44" rx="5" stroke="#0D32B2" fill="#7777BB" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="89" y="510.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">pmd:coating process</text></g><g class="JiMzNDtvYmk6cGxhbm5lZCBwcm9jZXNzJiMzNDs= obiclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="167" y="161" width="174" height="44" rx="5" stroke="#0D32B2" fill="#BB7777" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="254" y="188.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">obi:planned process</text></g><g class="JiMzNDtiZm86cHJvY2VzcyYjMzQ7 bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="198" y="0" width="113" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="254.5" y="27.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:process</text></g><g class="JiMzNDtiZm86b2JqZWN0JiMzNDs= bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="595" y="322" width="103" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="646.5" y="349.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:object</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAxJiMzNDsgLSZndDsgJiMzNDtleDpvYmplY3QxJiMzNDspWzBd"><marker id="mk-3257559474-1bs1sx6_" markerWidth="10" markerHeight="12" refX="7.75" refY="6" viewBox="0 0 10 12" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,6 0,12" fill="#0D32B2" class="connection fill-B1" stroke-width="1.5" /></marker><path d="M 701.324519 643.795976 C 788.799988 597.299988 811 573.700012 811 529.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="709" y="592" width="142" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="780" y="607" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">obi:has_specified_input</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAxJiMzNDsgLSZndDsgJiMzNDtleDpvYmplY3QyJiMzNDspWzBd"><path d="M 654.773803 643.017153 C 647.799988 597.299988 646 573.700012 646 529.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="572" y="575" width="150" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="647" y="590" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">obi:has_specified_output</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAyJiMzNDsgLSZndDsgJiMzNDtleDpvYmplY3QyJiMzNDspWzBd"><g mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741-cg2)"><path d="M 343.804674 643.759848 C 425.700012 597.299988 475.899994 573.635986 590.717943 527.306589" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /></g><rect x="394" y="568" width="142" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="465" y="583" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">obi:has_specified_input</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAyJiMzNDsgLSZndDsgJiMzNDtleDpvYmplY3QzJiMzNDspWzBd"><path d="M 299.273803 643.017153 C 292.299988 597.299988 290.5 573.700012 290.5 529.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="216" y="575" width="150" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="291" y="590" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">obi:has_specified_output</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAxJiMzNDsgLSZndDsgJiMzNDtwbWQ6bWFudWZhY3R1cmluZyBwcm9jZXNzJiMzNDspWzBd"><g mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741-cg4)"><path d="M 623.237341 643.690251 C 550.900024 597.299988 532.5 569.400024 532.5 545.25 C 532.5 521.099976 492.5 412.700012 335.377408 366.348836" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /></g><rect x="487" y="457" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="513" y="472" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAyJiMzNDsgLSZndDsgJiMzNDtwbWQ6Y29hdGluZyBwcm9jZXNzJiMzNDspWzBd"><path d="M 243.596989 643.969378 C 120.198997 597.299988 89 573.700012 89 529.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="116" y="595" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="142" y="610" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KCYjMzQ7b2JpOnBsYW5uZWQgcHJvY2VzcyYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOnByb2Nlc3MmIzM0OylbMF0="><path d="M 254.25 160 C 254.25 114.300003 254.25 90.699997 254.25 46.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="207" y="92" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="254.5" y="107" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">owl:subClassOf</text></g><g class="KCYjMzQ7cG1kOmNvYXRpbmcgcHJvY2VzcyYjMzQ7IC0mZ3Q7ICYjMzQ7cG1kOm1hbnVmYWN0dXJpbmcgcHJvY2VzcyYjMzQ7KVswXQ=="><path d="M 89 482 C 89 436.299988 112.800003 412.700012 205.312217 366.832599" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="77" y="397" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="124.5" y="412" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">owl:subClassOf</text></g><g class="KCYjMzQ7cG1kOm1hbnVmYWN0dXJpbmcgcHJvY2VzcyYjMzQ7IC0mZ3Q7ICYjMzQ7b2JpOnBsYW5uZWQgcHJvY2VzcyYjMzQ7KVswXQ=="><path d="M 254.25 321 C 254.25 275.299988 254.25 251.699997 254.25 207.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="207" y="253" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="254.5" y="268" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">owl:subClassOf</text></g><g class="KCYjMzQ7ZXg6b2JqZWN0MSYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOm9iamVjdCYjMzQ7KVswXQ=="><path d="M 811 482 C 811 436.299988 787.200012 412.700012 694.687784 366.832599" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="750" y="397" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="776" y="412" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KCYjMzQ7ZXg6b2JqZWN0MiYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOm9iamVjdCYjMzQ7KVswXQ=="><path d="M 646 482 C 646 436.299988 646 412.700012 646 368.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="620" y="414" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="646" y="429" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KCYjMzQ7ZXg6b2JqZWN0MyYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOm9iamVjdCYjMzQ7KVswXQ=="><path d="M 290.5 482 C 290.5 436.299988 351.299988 410.731995 591.574078 356.323566" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-3257559474-1bs1sx6_)" mask="url(#d2-b986c7aecd4a4100aacabd8dfadf5741)" /><rect x="392" y="385" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="418" y="400" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><mask id="d2-b986c7aecd4a4100aacabd8dfadf5741" maskUnits="userSpaceOnUse" x="-101" y="-101" width="1066" height="890"><rect x="-101" y="-101" width="1066" height="890" fill="white" /><rect x="710" y="593" width="140" height="19" fill="black" /><rect x="573" y="576" width="148" height="19" fill="black" /><rect x="395" y="569" width="140" height="19" fill="black" /><rect x="217" y="576" width="148" height="19" fill="black" /><rect x="488" y="458" width="50" height="19" fill="black" /><rect x="117" y="596" width="50" height="19" fill="black" /><rect x="208" y="93" width="93" height="19" fill="black" /><rect x="78" y="398" width="93" height="19" fill="black" /><rect x="208" y="254" width="93" height="19" fill="black" /><rect x="751" y="398" width="50" height="19" fill="black" /><rect x="621" y="415" width="50" height="19" fill="black" /><rect x="393" y="386" width="50" height="19" fill="black" /></mask><mask id="d2-b986c7aecd4a4100aacabd8dfadf5741-cg2" maskUnits="userSpaceOnUse" x="-101" y="-101" width="1066" height="890"><rect x="-101" y="-101" width="1066" height="890" fill="white" /><circle cx="532.914776" cy="551.08683" r="5" fill="black" /></mask><mask id="d2-b986c7aecd4a4100aacabd8dfadf5741-cg4" maskUnits="userSpaceOnUse" x="-101" y="-101" width="1066" height="890"><rect x="-101" y="-101" width="1066" height="890" fill="white" /><circle cx="415.764307" cy="400.238452" r="5" fill="black" /></mask></svg></svg></div>
+<p><div class="highlight"><pre><span></span><code>@prefix : &lt;https://w3id.org/pmd/co/test#&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix ex: &lt;http://example.com/&gt; .
+@base &lt;https://w3id.org/pmd/co/test&gt; .
+
+
+@prefix planned_process: &lt;http://purl.obolibrary.org/obo/OBI_0000011&gt; .
+@prefix manufacturing_process: &lt;https://w3id.org/pmd/co/PMD_0000833&gt; .
+@prefix coating: &lt;https://w3id.org/pmd/co/PMD_0000563&gt; .
+@prefix has_specified_input: &lt;http://purl.obolibrary.org/obo/OBI_0000293&gt; .
+@prefix has_specified_output: &lt;http://purl.obolibrary.org/obo/OBI_0000299&gt; .
+@prefix object: &lt;http://purl.obolibrary.org/obo/BFO_0000030&gt; .
+
+&lt;https://w3id.org/pmd/co/test&gt; rdf:type owl:Ontology  .
+
+manufacturing_process: owl:subClassOf planned_process: .
+
+ex:process1 a manufacturing_process: ;   
+        has_specified_input: ex:object1 ;
+        has_specified_output: ex:object2 . 
+
+ex:process2 a coating:;  
+        has_specified_input: ex:object2  ; 
+        has_specified_output: ex:object3 . 
+
+ex:object1 a object:
+ex:object2 a object:
+ex:object3 a object:
+</code></pre></div>
+(see folder <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/input%20and%20output%20of%20processes">patterns/input and output of processes</a>)</p>
+<hr />
+<h2 id="pattern-4-realizable-entities-role">Pattern 4 - Realizable Entities (Role)</h2>
+<ul>
+<li><strong>Purpose</strong>: Represent characteristics of the objects, brought to existence by a specific situation. E.g. a role, which is realized in a process.</li>
+<li><strong>Description</strong>: This example describes how an object participates in a planned experimental process by bearing a specific evaluant role. An object, here ex:object_1, is involved in a fatigue testing process, and this process takes the object as its specified input. The process is linked to an objective, and both the objective and the resulting output are explicitly stated to be about the same object, making clear that the purpose and outcome of the process concern that object. The object is assigned an evaluant role, ex:role_1, and this role is realized in the execution of the fatigue testing process. In this way, the pattern connects object, role, process, objective, and result into a coherent structure showing that the object is the thing being evaluated in the process, and that the process executes and realizes the evaluant role associated with that object.</li>
+</ul>
+<div class="d2"><svg data-d2-version="v0.11.0" preserveAspectRatio="xMinYMin meet" viewBox="0 0 1045 890" role="img" aria-label="Diagram"><svg class="d2-8be16dec59c041339f049731e2261da5 d2-svg" width="1045" height="890" viewBox="-100 -101 1045 890"><rect x="-100" y="-101" width="1045" height="890" fill="#FFFFFF" class=" fill-N7" stroke-width="0" /><style>.d2-8be16dec59c041339f049731e2261da5 .text{font-family:d2-8be16dec59c041339f049731e2261da5-font-regular}@font-face{font-family:d2-8be16dec59c041339f049731e2261da5-font-regular;src:url(data:font/woff2;base64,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)}.d2-8be16dec59c041339f049731e2261da5 .text-bold{font-family:d2-8be16dec59c041339f049731e2261da5-font-bold}@font-face{font-family:d2-8be16dec59c041339f049731e2261da5-font-bold;src:url(data:font/woff2;base64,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)}.shape{shape-rendering:geometricPrecision;stroke-linejoin:round}.connection{stroke-linecap:round;stroke-linejoin:round}.edge-label-wash{fill-opacity:0.86}.d2-8be16dec59c041339f049731e2261da5 .fill-N1{fill:#0A0F25}.d2-8be16dec59c041339f049731e2261da5 .fill-N2{fill:#676C7E}.d2-8be16dec59c041339f049731e2261da5 .fill-N7{fill:#FFFFFF}.d2-8be16dec59c041339f049731e2261da5 .fill-B1{fill:#0D32B2}.d2-8be16dec59c041339f049731e2261da5 .stroke-B1{stroke:#0D32B2}.d2-8be16dec59c041339f049731e2261da5 .stroke-B2{stroke:#0D32B2}.appendix text.text{fill:#0A0F25}</style><defs>
+	<filter id="shadow-filter" width="200%" height="200%" x="-50%" y="-50%">
+		<feGaussianBlur stdDeviation="1.7 " in="SourceGraphic" />
+		<feFlood flood-color="#3d4574" flood-opacity="0.4" result="ShadowFeFlood" in="SourceGraphic" />
+		<feComposite in="ShadowFeFlood" in2="SourceAlpha" operator="in" result="ShadowFeComposite" />
+		<feOffset dx="3" dy="5" result="ShadowFeOffset" in="ShadowFeComposite" />
+		<feBlend in="SourceGraphic" in2="ShadowFeOffset" mode="normal" result="ShadowFeBlend" />
+	</filter>
+</defs><g class="JiMzNDtleDpwcm9jZXNzIDEmIzM0Ow== individual"><g class="shape"><rect x="465" y="644" width="118" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="524" y="671.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:process 1</text></g><g class="JiMzNDtleDpvYmplY3QgMSYjMzQ7 individual"><g class="shape"><rect x="566" y="322" width="108" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="620" y="349.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:object 1</text></g><g class="JiMzNDtleDpyZXN1bHQgMSYjMzQ7 individual"><g class="shape"><rect x="567" y="483" width="106" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="620" y="510.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:result 1</text></g><g class="JiMzNDtleDpvYmplY3RpdmUgMSYjMzQ7 individual"><g class="shape"><rect x="378" y="483" width="129" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="442.5" y="510.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:objective 1</text></g><g class="JiMzNDtwbWQ6ZmF0aWd1ZSB0ZXN0aW5nIHByb2Nlc3MmIzM0Ow== pmdclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="90" y="483" width="228" height="44" rx="5" stroke="#0D32B2" fill="#7777BB" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="204" y="510.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">pmd:fatigue testing process</text></g><g class="JiMzNDtvYmk6cGxhbm5lZCBwcm9jZXNzJiMzNDs= obiclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="117" y="322" width="174" height="44" rx="5" stroke="#0D32B2" fill="#BB7777" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="204" y="349.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">obi:planned process</text></g><g class="JiMzNDtiZm86cHJvY2VzcyYjMzQ7 bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="148" y="161" width="113" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="204.5" y="188.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:process</text></g><g class="JiMzNDtiZm86b2JqZWN0JiMzNDs= bfoclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="675" y="161" width="103" height="44" rx="5" stroke="#0D32B2" fill="#dd42f5" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="726.5" y="188.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">bfo:object</text></g><g class="JiMzNDtleDpyb2xlIDEmIzM0Ow== individual"><g class="shape"><rect x="321" y="161" width="92" height="44" rx="6" stroke="#0D32B2" fill="lightgrey" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="367" y="188.5" fill="#0A0F25" class="text-bold fill-N1" style="text-anchor:middle;font-size:16px">ex:role 1</text></g><g class="JiMzNDtvYmk6ZXZhbHVhbnQgcm9sZSYjMzQ7 obiclazz"><g class="shape" filter="url(#shadow-filter)"><rect x="291" y="0" width="152" height="44" rx="5" stroke="#0D32B2" fill="#BB7777" class=" stroke-B1" style="stroke-width:1.5;" /></g><text x="367" y="27.5" fill="white" class="text-bold" style="text-anchor:middle;font-size:16px">obi:evaluant role</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAxJiMzNDsgLSZndDsgJiMzNDtleDpvYmplY3QgMSYjMzQ7KVswXQ=="><marker id="mk-1027932502-1bs1sx6_" markerWidth="10" markerHeight="12" refX="7.75" refY="6" viewBox="0 0 10 12" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0,0 10,6 0,12" fill="#0D32B2" class="connection fill-B1" stroke-width="1.5" /></marker><path d="M 584.430153 647.047605 C 739.799988 597.900024 779 569.400024 779 545.25 C 779 521.099976 756 412.700012 666.669211 366.869421" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="708" y="534" width="142" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="779" y="549" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">obi:has_specified_input</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAxJiMzNDsgLSZndDsgJiMzNDtleDpyZXN1bHQgMSYjMzQ7KVswXQ=="><path d="M 551.146942 643.533292 C 606 597.299988 620 573.700012 620 529.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="531" y="586" width="150" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="606" y="601" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">obi:has_specified_output</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAxJiMzNDsgLSZndDsgJiMzNDtleDpvYmplY3RpdmUgMSYjMzQ7KVswXQ=="><path d="M 500.43934 643.43934 C 454.299988 597.299988 442.5 573.700012 442.5 529.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="370" y="584" width="165" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="452.5" y="599" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">achieves_planned_objective</text></g><g class="KCYjMzQ7ZXg6b2JqZWN0aXZlIDEmIzM0OyAtJmd0OyAmIzM0O2V4Om9iamVjdCAxJiMzNDspWzBd"><path d="M 442.5 482 C 442.5 436.299988 468.100006 412.700012 567.775499 366.755825" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="445" y="396" width="75" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="482.5" y="411" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">iao:is about</text></g><g class="KCYjMzQ7ZXg6cmVzdWx0IDEmIzM0OyAtJmd0OyAmIzM0O2V4Om9iamVjdCAxJiMzNDspWzBd"><path d="M 620 482 C 620 436.299988 620 412.700012 620 368.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="583" y="414" width="75" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="620.5" y="429" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">iao:is about</text></g><g class="KCYjMzQ7ZXg6cHJvY2VzcyAxJiMzNDsgLSZndDsgJiMzNDtwbWQ6ZmF0aWd1ZSB0ZXN0aW5nIHByb2Nlc3MmIzM0OylbMF0="><path d="M 463.29539 650.779786 C 256.148987 598.629028 204 573.700012 204 529.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="284" y="602" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="310" y="617" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KCYjMzQ7cG1kOmZhdGlndWUgdGVzdGluZyBwcm9jZXNzJiMzNDsgLSZndDsgJiMzNDtvYmk6cGxhbm5lZCBwcm9jZXNzJiMzNDspWzBd"><path d="M 204 482 C 204 436.299988 204 412.700012 204 368.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="157" y="414" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="204.5" y="429" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">owl:subClassOf</text></g><g class="KCYjMzQ7b2JpOnBsYW5uZWQgcHJvY2VzcyYjMzQ7IC0mZ3Q7ICYjMzQ7YmZvOnByb2Nlc3MmIzM0OylbMF0="><g mask="url(#d2-8be16dec59c041339f049731e2261da5-cg7)"><path d="M 204 321 C 204 275.299988 204 251.699997 204 207.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /></g><rect x="157" y="253" width="95" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="204.5" y="268" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">owl:subClassOf</text></g><g class="KCYjMzQ7ZXg6b2JqZWN0IDEmIzM0OyAtJmd0OyAmIzM0O2JmbzpvYmplY3QmIzM0OylbMF0="><path d="M 650.190658 321.587677 C 710.599976 275.299988 726 251.699997 726 207.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="684" y="265" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="710" y="280" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KCYjMzQ7ZXg6b2JqZWN0IDEmIzM0OyAtJmd0OyAmIzM0O2V4OnJvbGUgMSYjMzQ7KVswXQ=="><path d="M 582.464919 321.726329 C 505.350006 275.299988 468.549988 251.699997 402.223803 206.197144" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="457" y="255" width="67" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="490.5" y="270" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">ro:has role</text></g><g class="KCYjMzQ7ZXg6cm9sZSAxJiMzNDsgLSZndDsgJiMzNDtvYmk6ZXZhbHVhbnQgcm9sZSYjMzQ7KVswXQ=="><path d="M 366.5 160 C 366.5 114.300003 366.5 90.699997 366.5 46.5" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="341" y="92" width="52" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="367" y="107" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">rdf:type</text></g><g class="KCYjMzQ7ZXg6cm9sZSAxJiMzNDsgLSZndDsgJiMzNDtleDpwcm9jZXNzIDEmIzM0OylbMF0="><path d="M 319.046284 195.068749 C 104.099998 249.738998 50 279.600006 50 303.75 C 50 327.899994 50 360.100006 50 384.25 C 50 408.399994 50 440.600006 50 464.75 C 50 488.899994 132.949997 599.593994 461.792394 655.471438" stroke="#0D32B2" fill="none" class="connection stroke-B1" style="stroke-width:1.5;" marker-end="url(#mk-1027932502-1bs1sx6_)" mask="url(#d2-8be16dec59c041339f049731e2261da5)" /><rect x="-5" y="469" width="110" height="21" rx="4" fill="#FFFFFF" class="edge-label-wash fill-N7" /><text x="50" y="484" fill="#676C7E" class="text fill-N2" style="text-anchor:middle;font-size:13px">bfo:has realization</text></g><mask id="d2-8be16dec59c041339f049731e2261da5" maskUnits="userSpaceOnUse" x="-100" y="-101" width="1045" height="890"><rect x="-100" y="-101" width="1045" height="890" fill="white" /><rect x="709" y="535" width="140" height="19" fill="black" /><rect x="532" y="587" width="148" height="19" fill="black" /><rect x="371" y="585" width="163" height="19" fill="black" /><rect x="446" y="397" width="73" height="19" fill="black" /><rect x="584" y="415" width="73" height="19" fill="black" /><rect x="285" y="603" width="50" height="19" fill="black" /><rect x="158" y="415" width="93" height="19" fill="black" /><rect x="158" y="254" width="93" height="19" fill="black" /><rect x="685" y="266" width="50" height="19" fill="black" /><rect x="458" y="256" width="65" height="19" fill="black" /><rect x="342" y="93" width="50" height="19" fill="black" /><rect x="-4" y="470" width="108" height="19" fill="black" /></mask><mask id="d2-8be16dec59c041339f049731e2261da5-cg7" maskUnits="userSpaceOnUse" x="-100" y="-101" width="1045" height="890"><rect x="-100" y="-101" width="1045" height="890" fill="white" /><circle cx="204" cy="226.437482" r="5" fill="black" /></mask></svg></svg></div>
+<div class="highlight"><pre><span></span><code>@prefix : &lt;https://w3id.org/pmd/co/test#&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix xml: &lt;http://www.w3.org/XML/1998/namespace&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix ex: &lt;http://example.com/&gt; .
+@base &lt;https://w3id.org/pmd/co/test&gt; .
+
+@prefix object: &lt;http://purl.obolibrary.org/obo/BFO_0000030&gt; .
+@prefix evaluant_role: &lt;http://purl.obolibrary.org/obo/OBI_0000067&gt; .
+@prefix has_role: &lt;http://purl.obolibrary.org/obo/RO_0000087&gt; .
+@prefix has_realization: &lt;http://purl.obolibrary.org/obo/BFO_0000054&gt; .
+@prefix planned_process: &lt;http://purl.obolibrary.org/obo/OBI_0000011&gt; .
+@prefix fatigue_testing_process: &lt;https://w3id.org/pmd/co/PMD_0000638&gt; .
+@prefix has_specified_input: &lt;http://purl.obolibrary.org/obo/OBI_0000293&gt; .
+@prefix has_specified_output: &lt;http://purl.obolibrary.org/obo/OBI_0000299&gt; .
+@prefix achieves_planned_objective: &lt;http://purl.obolibrary.org/obo/OBI_0000417&gt; .
+@prefix is_about: &lt;http://purl.obolibrary.org/obo/IAO_0000136&gt;  .
+
+&lt;https://w3id.org/pmd/co/test/role&gt; rdf:type owl:Ontology  .
+
+ex:process_1 a fatigue_testing_process: .
+ex:process_1 has_specified_input: ex:object_1 .
+ex:process_1 achieves_planned_objective: ex:objective_1 .
+ex:process_1 has_specified_output: ex:result_1 .
+
+ex:objective_1 is_about: ex:object_1 .
+ex:result_1  is_about: ex:object_1 .
+
+ex:object_1 a object: .
+ex:object_1 has_role: ex:role_1 .
+
+ex:role_1 a evaluant_role: .
+ex:role_1 has_realization: ex:process_1  .
+</code></pre></div>
+<h2 id="see-folder-patternsrealizable-entity-role">(see folder: <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/realizable%20entity%20(role)">patterns/realizable entity (role)</a></h2>
+<h2 id="pattern-5-material-properties-qualities">Pattern 5 - Material Properties (Qualities)</h2>
+<ul>
+<li><strong>Purpose</strong>: Represent materials, their qualities, and their behaviors at different moments/periods of time.</li>
+<li>
+<p><strong>Example Use Case</strong>: 
+This example defines a set of example individuals illustrating how materials, their qualities, and their behaviors can be semantically represented. 
+The example models three main themes:</p>
+<ol>
+<li>
+<p>Intrinsic material qualities: Examples include mass, and density.</p>
+<ul>
+<li>A metal sheet is modeled as a material object that has a mass quality with a given numeric value (3.3 g).</li>
+<li>A steel material has an associated density quality (7.5 g/cm³).</li>
+</ul>
+</li>
+<li>
+<p>Behavioral material properties and processes: These represent how a material behaves under certain conditions.</p>
+<ul>
+<li>A steel material has a melting point (1500 °C), which is realized through a melting process.</li>
+<li>The melting process is triggered by an application of heat flux and involves a change of temperature as the material responds.</li>
+</ul>
+</li>
+<li>
+<p>Relational material qualities: These capture qualities that depend on relations between materials and objects.</p>
+<ul>
+<li>A mass proportion is expressed between some portion of iron and the metal sheet, with a value of 97.7 %.</li>
+</ul>
+</li>
+</ol>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code>@prefix : &lt;https://w3id.org/pmd/co/test#&gt; .
+@prefix ex: &lt;https://www.example.org/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix xml: &lt;http://www.w3.org/XML/1998/namespace&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@base &lt;https://w3id.org/pmd/co/test#&gt; .
+
+
+&lt;https://w3id.org/pmd/co/test/shape/qualities_and_properties&gt; rdf:type owl:Ontology .
+
+### Define prefixes ###
+
+# Classes
+@prefix entity: &lt;http://purl.obolibrary.org/obo/BFO_0000001&gt; . 
+@prefix independent_continuant: &lt;http://purl.obolibrary.org/obo/BFO_0000004&gt; .
+@prefix material_entity: &lt;http://purl.obolibrary.org/obo/BFO_0000040&gt; .
+@prefix object: &lt;http://purl.obolibrary.org/obo/BFO_0000030&gt; .
+@prefix temporally_qualified_continuant:  &lt;https://w3id.org/pmd/co/PMD_0000068&gt; .
+@prefix portion_of_iron: &lt;https://w3id.org/pmd/co/PMD_0020026&gt; . 
+@prefix material: &lt;https://w3id.org/pmd/co/PMD_0000000&gt; .
+@prefix temporal_region: &lt;http://purl.obolibrary.org/obo/BFO_0000008&gt; . 
+@prefix quality: &lt;http://purl.obolibrary.org/obo/BFO_0000019&gt; .
+@prefix mass: &lt;https://w3id.org/pmd/co/PMD_0020133&gt; .
+@prefix density: &lt;https://w3id.org/pmd/co/PMD_0000597&gt; .
+@prefix behavioral_material_property: &lt;https://w3id.org/pmd/co/PMD_0000005&gt; .
+@prefix specifically_dependent_continuant: &lt;http://purl.obolibrary.org/obo/BFO_0000020&gt; .
+@prefix melting_point: &lt;https://w3id.org/pmd/co/PMD_0000851&gt; .
+@prefix relational_quality: &lt;http://purl.obolibrary.org/obo/BFO_0000145&gt; .
+@prefix mass_proportion: &lt;https://w3id.org/pmd/co/PMD_0020102&gt; .
+@prefix scalar_value_specification: &lt;http://purl.obolibrary.org/obo/OBI_0001931&gt; .
+@prefix fraction_value_specification: &lt;https://w3id.org/pmd/co/PMD_0025997&gt; .
+@prefix gram: &lt;http://purl.obolibrary.org/obo/UO_0000021&gt; . 
+@prefix gram_per_cubic_centimetre: &lt;http://purl.obolibrary.org/obo/UO_0000084&gt; .
+@prefix degree_celsius: &lt;http://purl.obolibrary.org/obo/UO_0000027&gt; .
+@prefix mass_percentage: &lt;http://purl.obolibrary.org/obo/UO_0000163&gt; .
+@prefix melting_process: &lt;https://w3id.org/pmd/co/PMD_0000053&gt; .
+@prefix application_of_heat_flux: &lt;https://w3id.org/pmd/co/PMD_0000520&gt; . 
+@prefix stimulating_process: &lt;https://w3id.org/pmd/co/PMD_0000950&gt; .
+@prefix process: &lt;http://purl.obolibrary.org/obo/BFO_0000015&gt; .
+@prefix change_of_temperature: &lt;https://w3id.org/pmd/co/PMD_0000549&gt; .
+
+
+# Object properties
+@prefix exists_at: &lt;http://purl.obolibrary.org/obo/BFO_0000108&gt; . 
+@prefix is_state_of: &lt;https://w3id.org/pmd/co/PMD_0000070&gt; .
+@prefix quality_of: &lt;http://purl.obolibrary.org/obo/RO_0000080&gt; .
+@prefix characteristic_of: &lt;http://purl.obolibrary.org/obo/RO_0000052&gt; .
+@prefix relational_quality_of: &lt;https://w3id.org/pmd/co/PMD_0025999&gt; .
+@prefix concretizes: &lt;http://purl.obolibrary.org/obo/RO_0000059&gt; .
+@prefix has_specified_numeric_value: &lt;http://purl.obolibrary.org/obo/OBI_0001937&gt; . 
+@prefix has_measurement_unit_label: &lt;http://purl.obolibrary.org/obo/IAO_0000039&gt; .
+@prefix specifies_value_of: &lt;http://purl.obolibrary.org/obo/OBI_0001927&gt; .
+@prefix has_realization: &lt;http://purl.obolibrary.org/obo/BFO_0000054&gt; .
+@prefix participates_in: &lt;http://purl.obolibrary.org/obo/RO_0000056&gt; .
+@prefix has_participant: &lt;http://purl.obolibrary.org/obo/RO_0000057&gt; .
+@prefix stimulated_by: &lt;https://w3id.org/pmd/co/PMD_0001030&gt; .
+@prefix responds_with: &lt;https://w3id.org/pmd/co/PMD_0001029&gt; .
+@prefix has_specified_input: &lt;http://purl.obolibrary.org/obo/OBI_0000293&gt; .
+@prefix has_specified_output: &lt;http://purl.obolibrary.org/obo/OBI_0000299&gt; .
+
+### Instances ###
+
+# Quality example
+ex:metal_sheet a owl:NamedIndividual , object: .
+
+ex:mass_metal_sheet a owl:NamedIndividual , mass: ;
+            quality_of: ex:metal_sheet . 
+
+ex:svs_15_g a owl:NamedIndividual , scalar_value_specification: ;
+            has_specified_numeric_value: &quot;3.3&quot;^^xsd:float ;
+            has_measurement_unit_label: gram: ; 
+            specifies_value_of: ex:mass_metal_sheet .
+
+ex:tcq_temporal_region a owl:NamedIndividual , temporal_region: .
+
+ex:tqc_steel_material a owl:NamedIndividual , material: , temporally_qualified_continuant: ; 
+            exists_at: ex:tcq_temporal_region ; 
+            is_state_of: ex:steel_material .
+
+ex:density_steel a owl:NamedIndividual , density: ;
+            quality_of: ex:tqc_steel_material . 
+
+
+ex:svs_7_5_g_per_cm a owl:NamedIndividual , scalar_value_specification: ;
+            has_specified_numeric_value: &quot;7.5&quot;^^xsd:float ;
+            has_measurement_unit_label: gram_per_cubic_centimetre: ; 
+            specifies_value_of: ex:density_steel .
+
+
+# Behavioral material property
+ex:steel_material a owl:NamedIndividual , material: ; 
+            participates_in: ex:melting_process .
+
+ex:svs_1500_deg_c a owl:NamedIndividual , scalar_value_specification: ;
+            has_specified_numeric_value: &quot;1500&quot;^^xsd:float ;
+            has_measurement_unit_label: degree_celsius: ; 
+            specifies_value_of: ex:melting_temperature_steel .
+
+ex:melting_temperature_steel a owl:NamedIndividual , melting_point: ; 
+            characteristic_of: ex:steel_material ;
+            has_realization: ex:melting_process ; 
+            stimulated_by: ex:application_of_heat_flux ; 
+            responds_with: ex:change_of_temperature_during_melting .
+
+ex:melting_process a owl:NamedIndividual , melting_process: ;
+            has_specified_output: ex:steel_material ; 
+            has_specified_input: ex:steel_material .
+
+ex:application_of_heat_flux a owl:NamedIndividual , application_of_heat_flux: .
+
+ex:change_of_temperature_during_melting a owl:NamedIndividual , change_of_temperature: .
+
+# Relational quality
+ex:some_iron a owl:NamedIndividual , portion_of_iron: . 
+
+ex:mass_proportion_iron a owl:NamedIndividual , mass_proportion: ;
+            relational_quality_of:  ex:some_iron , ex:metal_sheet .
+
+ex:fraction_iron a owl:NamedIndividual , fraction_value_specification: ;
+            has_specified_numeric_value: &quot;97.7&quot;^^xsd:float ;
+            has_measurement_unit_label: mass_percentage: ; 
+            specifies_value_of: ex:mass_proportion_iron .
+</code></pre></div>
+<p>(see folder:  <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/material%20property%20(quality)">patterns/material property (quality)</a>)</p>
+<hr />
+<h2 id="pattern-6-measurement">Pattern 6 - Measurement</h2>
+<ul>
+<li><strong>Purpose</strong>: Represent measured value of some material characteristic. </li>
+<li>
+<p><strong>Example Use Case</strong>: This example represents a measurement workflow:</p>
+<ul>
+<li>An assay with an objective assesses a material entity.</li>
+<li>The entity has a quality that the assay evaluates, there is also another quality which is not evaluates.</li>
+<li>The assay produces a measurement datum representing the measurement result of that quality.</li>
+<li>The datum includes a value specification providing numeric value and units. </li>
+<li>The value specification also relates to the quality.</li>
+</ul>
+</li>
+</ul>
+<div class="highlight"><pre><span></span><code>@prefix : &lt;https://w3id.org/pmd/co/test/shape3/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix xml: &lt;http://www.w3.org/XML/1998/namespace&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@base &lt;https://w3id.org/pmd/co/test/shape3#&gt; .
+
+@prefix assay: &lt;http://purl.obolibrary.org/obo/OBI_0000070&gt; .
+@prefix realizes: &lt;http://purl.obolibrary.org/obo/BFO_0000055&gt; .
+@prefix has_specified_input: &lt;http://purl.obolibrary.org/obo/OBI_0000293&gt; .
+@prefix has_specified_output: &lt;http://purl.obolibrary.org/obo/OBI_0000299&gt; .
+@prefix evaluant_role: &lt;http://purl.obolibrary.org/obo/OBI_0000067&gt; .
+@prefix realized_in: &lt;http://purl.obolibrary.org/obo/BFO_0000054&gt; .
+@prefix quality: &lt;http://purl.obolibrary.org/obo/BFO_0000019&gt; . 
+@prefix quality_is_specified_as: &lt;http://purl.obolibrary.org/obo/IAO_0000419&gt; . 
+@prefix material_entity: &lt;http://purl.obolibrary.org/obo/BFO_0000040&gt; . 
+@prefix has_quality: &lt;http://purl.obolibrary.org/obo/RO_0000086&gt; . 
+@prefix has_role: &lt;http://purl.obolibrary.org/obo/RO_0000087&gt; . 
+@prefix has_measurement_unit_label: &lt;http://purl.obolibrary.org/obo/IAO_0000039&gt;  .
+@prefix centimeter: &lt;http://purl.obolibrary.org/obo/UO_0000015&gt; .
+@prefix is_about: &lt;http://purl.obolibrary.org/obo/IAO_0000136&gt; .
+@prefix specifies_value_of: &lt;http://purl.obolibrary.org/obo/OBI_0001927&gt; .
+@prefix has_specified_numeric_value: &lt;http://purl.obolibrary.org/obo/OBI_0001937&gt; .
+@prefix scalar_measurement_datum: &lt;http://purl.obolibrary.org/obo/IAO_0000032&gt; .
+@prefix is_quality_measurement_of: &lt;http://purl.obolibrary.org/obo/IAO_0000221&gt; . 
+@prefix has_value_specification: &lt;http://purl.obolibrary.org/obo/OBI_0001938&gt; .
+@prefix has_part: &lt;http://purl.obolibrary.org/obo/BFO_0000051&gt; . 
+@prefix achieves_planned_objective: &lt;http://purl.obolibrary.org/obo/OBI_0000417&gt; .
+@prefix has_measurement_value: &lt;http://purl.obolibrary.org/obo/IAO_0000004&gt; .
+
+&lt;https://w3id.org/pmd/co/test/shape3&gt; rdf:type owl:Ontology  .
+
+
+:my_assay a owl:NamedIndividual , assay: ;
+          realizes: :my_entities_evaluant_role ;
+          has_specified_input: :my_evaluated_entity ;
+          has_specified_output: :my_qualities_measurement_datum ;
+          achieves_planned_objective: :my_objective .
+
+:my_objective is_about: :my_evaluated_entity .
+
+:my_entities_evaluant_role a owl:NamedIndividual , evaluant_role: ;
+          realized_in: :my_assay .
+
+:my_entities_preexising_quality a owl:NamedIndividual , quality: .
+
+:my_entities_quality a owl:NamedIndividual , quality: ;
+          quality_is_specified_as: :my_qualities_measurement_datum .
+
+
+:my_evaluated_entity a owl:NamedIndividual , material_entity: ;
+          has_quality: :my_entities_preexising_quality ,
+          :my_entities_quality ;
+          has_role: :my_entities_evaluant_role .
+
+
+:my_measurment_datums_value_specification a owl:NamedIndividual ;
+          has_measurement_unit_label: centimeter: ;
+          is_about: :my_evaluated_entity ;
+          specifies_value_of: :my_entities_quality ;
+          has_specified_numeric_value: 1.0 .
+
+
+:my_qualities_measurement_datum a owl:NamedIndividual ,
+          scalar_measurement_datum: ;
+          is_about: :my_evaluated_entity ;
+          is_quality_measurement_of: :my_entities_quality ;
+          has_value_specification: :my_measurment_datums_value_specification ;
+          has_measurement_value: &quot;1234.0&quot;^^xsd:double .
+</code></pre></div>
+<p>(see folder: <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/measurement">patterns/measurement</a>)</p>
+<hr />
+<h2 id="pattern-7-scalar-value-specification">Pattern 7 - Scalar Value Specification</h2>
+<ul>
+<li><strong>Purpose</strong>: Represents scalar physical quantities, combining a numerical value and a unit.</li>
+<li><strong>Core Properties</strong>: </li>
+<li><code>obi:hasSpecifiedNumericValue</code></li>
+<li><code>iao:hasMeasurementUnitLabel</code></li>
+<li>
+<p><code>iao:MeasurementUnitLabel</code></p>
+</li>
+<li>
+<p><strong>Example Use Case</strong>: The example describes a scalar value specification, ex:scalar_value_specification_X, which is assigned a numeric value of 135.0 and linked to a measurement unit represented by the individual ex:unit_X. The numeric value is provided via the OBI property has_specified_numeric_value, while the unit is associated through the IAO property has_measurement_unit_label. The unit individual ex:unit_X is typed as a measurement unit label, but in practice this placeholder unit could be replaced by a formally defined unit from established ontologies such as UO (Units of Measurement Ontology) or QUDT (Quantities, Units, Dimensions, and Types). Together, the triples express that a value of 135.0 is specified in some unit, whether a custom one like ex:unit_X or a standard unit drawn from UO or QUDT.</p>
+</li>
+</ul>
+<p><div class="highlight"><pre><span></span><code>@prefix : &lt;https://w3id.org/pmd/co/test#&gt; .
+@prefix ex: &lt;https://www.example.org/&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix xml: &lt;http://www.w3.org/XML/1998/namespace&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@base &lt;https://w3id.org/pmd/co/test#&gt; .
+
+&lt;https://w3id.org/pmd/co/test/shape2&gt; rdf:type owl:Ontology .
+
+@prefix has_measurement_unit_label: &lt;http://purl.obolibrary.org/obo/IAO_0000039&gt; .
+@prefix has_specified_numeric_value: &lt;http://purl.obolibrary.org/obo/OBI_0001937&gt; .
+@prefix measurement_unit_label: &lt;http://purl.obolibrary.org/obo/IAO_0000003&gt; .
+
+
+ex:scalar_value_specification_X rdf:type owl:NamedIndividual ;
+                                has_measurement_unit_label: ex:unit_X ;
+                                has_specified_numeric_value: 135.0 .
+
+ex:unit_X rdf:type owl:NamedIndividual ,
+                   measurement_unit_label: .
+</code></pre></div>
+(see folder:     <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/scalar%20value%20specification">patterns/scalar value specification/</a> )</p>
+<hr />
+<h2 id="pattern-8-categorical-value-specification">Pattern 8 - Categorical Value Specification</h2>
+<ul>
+<li><strong>Purpose</strong>: Represents how categorical values such as ferrite, face-centered cubic, and liquid are used to specify the values of material characteristics.</li>
+<li><strong>Example Use Case</strong>: The example describes materials and the categorical qualities they might possess. In the first example, <code>ex:fcc_material</code> is a material that has both a crystal structure and a grain structure. Its crystal structure quality is assigned the categorical value “face-centered cubic”, and its grain structure quality is assigned the categorical value “ferrite”, which is also explicitly stated to be about this same material. In other words, the material is characterized as having an FCC crystal structure and a ferritic grain structure.</li>
+</ul>
+<p>In the second example, ex:steel_melt is described as a melt that has an aggregate state quality. This quality is given the categorical value “liquid”, indicating that the melt is in the liquid state.</p>
+<p><div class="highlight"><pre><span></span><code>@prefix rdf:   &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix sh:    &lt;http://www.w3.org/ns/shacl#&gt; .
+@prefix xsd:   &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+@prefix rdfs:  &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix ex:    &lt;http://www.example.org/#&gt; .
+@prefix owl:   &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix obo:    &lt;http://purl.obolibrary.org/obo/&gt; .
+@prefix pmd:   &lt;https://w3id.org/pmd/co/&gt; .
+@prefix unit: &lt;http://qudt.org/vocab/unit/&gt; .
+@prefix shape:   &lt;https://w3id.org/pmd/co/shapes&gt; .
+@base &lt;https://w3id.org/pmd/co/test/shape_categorical_value_specification#&gt; .
+
+&lt;https://w3id.org/pmd/co/test/shape_categorical_value_specification&gt; 
+    rdf:type owl:Ontology .
+
+### Define prefixes ###
+
+# Classes
+@prefix categorical_value_specification: &lt;http://purl.obolibrary.org/obo/OBI_0001930&gt; . 
+@prefix material: &lt;https://w3id.org/pmd/co/PMD_0000000&gt; .
+@prefix melt: &lt;https://w3id.org/pmd/co/PMD_0020139&gt; .
+@prefix entity: &lt;http://purl.obolibrary.org/obo/BFO_0000001&gt; .
+@prefix quality: &lt;http://purl.obolibrary.org/obo/BFO_0000019&gt; . 
+
+@prefix metallic_grain_structure: &lt;https://w3id.org/pmd/co/PMD_0025003&gt; .           # SDC
+@prefix ferrite: &lt;https://w3id.org/pmd/co/PMD_0020100&gt; .                            # Individual
+@prefix metallic_grain_structures: &lt;https://w3id.org/pmd/co/PMD_0020023&gt; .          # Categorical value
+
+@prefix aggregate_state_value: &lt;https://w3id.org/pmd/co/PMD_0020116&gt; .              # Categorical value
+@prefix aggregate_state_liquid: &lt;https://w3id.org/pmd/co/PMD_0020118&gt; .             # Individual
+@prefix aggregate_state: &lt;https://w3id.org/pmd/co/PMD_0000512&gt; .                    # SDC
+
+@prefix crystal_structure: &lt;https://w3id.org/pmd/co/PMD_0000591&gt; .                   # SDC
+@prefix bravais_lattice: &lt;https://w3id.org/pmd/co/PMD_0020099&gt; .                     # Categorical value
+@prefix bravais_lattice_cubic_face_centered: &lt;https://w3id.org/pmd/co/PMD_0020019&gt; . # Individual
+@prefix in_minimal: &lt;https://w3id.org/pmd/co/PMD_0000060&gt; . 
+
+
+# Object properties
+
+@prefix has_quality: &lt;http://purl.obolibrary.org/obo/RO_0000086&gt; .
+@prefix specifies_value_of: &lt;http://purl.obolibrary.org/obo/OBI_0001927&gt; .
+@prefix is_about: &lt;http://purl.obolibrary.org/obo/IAO_0000136&gt; .
+
+### Define entities ###
+
+# Example 1
+
+ex:fcc_material a owl:NamedIndividual ,
+                    material: ; 
+                has_quality: ex:crystal_structure_quality ,
+                             ex:grain_structure_quality .
+
+ex:crystal_structure_quality a owl:NamedIndividual ,
+                                crystal_structure: .
+bravais_lattice_cubic_face_centered: specifies_value_of: ex:crystal_structure_quality .
+
+ex:grain_structure_quality a owl:NamedIndividual ,
+                                metallic_grain_structure: .
+ferrite:  specifies_value_of: ex:grain_structure_quality .
+ferrite: is_about: ex:fcc_material .
+
+# Example 2
+ex:steel_melt: a owl:NamedIndividual ,
+                 melt: ; 
+               has_quality: ex:aggregate_state_quality .
+
+ex:aggregate_state_quality a owl:NamedIndividual ,
+                            aggregate_state: .
+aggregate_state_liquid: specifies_value_of: ex:aggregate_state_quality .
+</code></pre></div>
+(see folder <a href="https://github.com/materialdigital/core-ontology/tree/main/patterns/categorical%20value%20specification">patterns/categorical value specification</a>)</p>
+<hr />
+<h2 id="pattern-9-simulation-inputoutput">Pattern 9: Simulation input/output</h2>
+<ul>
+<li><strong>Purpose</strong>: Information content entities as input and output of (simulation-)processes.</li>
+<li><strong>Example Use Case</strong>: 
+A challenge arises when working with digital data about material entities, as is the case in simulations. Due to our ontological commitment to BFO, roles (like described in the patterns above) can only inhere in independent continuants, because a role is something that is physically realized when its bearer participates in a process. Information Content Entities (ICEs), such as datasets, specifications, or parameter files used in a simulation are generically dependent continuants. They are abstract contents that rely on some physical carrier (e.g., a hard drive) but do not themselves participate physically in a process. Assigning roles directly to ICEs would require the role to inhere in the ICE rather than in a material entity, which violates BFO’s ontological constraints.
+To preserve the functionality of roles for informational inputs and outputs, we introduce process boundaries as “input/output assignments”. In this pattern, an ICE participates in an input (or output) assignment, which is a dependent entity representing the assignment of that ICE to the process. The assignment itself is then part of the main process. This allows us to capture the role-like semantics of inputs and outputs without violating BFO’s constraint that roles must inhere in material entities. Each assignment can be typed  to specify its intended function in the process, while maintaining ontological consistency. 
+For example, in a division calculation process, two numbers considered as ICE serve as inputs through role-like assignments: one as the numerator, and the other as the denominator. Each number participates in an input assignment that is part of the division process, while the resulting quotient participates in an output assignment. This pattern captures the functional roles of inputs and outputs without requiring the numbers themselves to bear roles directly, maintaining ontological consistency.</li>
+</ul>
+<div class="highlight"><pre><span></span><code>@prefix : &lt;http://example.org/division#&gt; .
+@prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+@prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+@prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
+@prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+@prefix hasParticipant: &lt;http://purl.obolibrary.org/obo/RO_0000057&gt; .
+@prefix partOf: &lt;http://purl.obolibrary.org/obo/BFO_0000050&gt; .
+@prefix InformationContentEntity: &lt;http://purl.obolibrary.org/obo/IAO_0000030&gt; .
+@prefix SimulationProcess: &lt;https://w3id.org/pmd/co/PMD_0000933&gt; .
+@prefix InputAssignment: &lt;https://w3id.org/pmd/co/PMD_0000066&gt; .
+@prefix OutputAssignment: &lt;https://w3id.org/pmd/co/PMD_0000067&gt; .
+@prefix hasSpecifiedValue: &lt;http://purl.obolibrary.org/obo/OBI_0001937&gt; .
+@prefix isSpecifiedInputOf: &lt;http://purl.obolibrary.org/obo/OBI_0000295&gt; .
+@prefix isSpecifiedOutputOf: &lt;http://purl.obolibrary.org/obo/OBI_0000312&gt; .
+
+############################
+#   CLASS AXIOMS
+############################
+
+:Number rdf:type owl:Class ;
+        rdfs:subClassOf InformationContentEntity: .
+
+:DivisionProcess rdf:type owl:Class ;
+        rdfs:subClassOf SimulationProcess: .
+
+:NumeratorAssignment rdf:type owl:Class ;
+    rdfs:subClassOf 
+        InputAssignment: ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty hasParticipant: ;
+          owl:someValuesFrom :Number ],
+        [ rdf:type owl:Restriction ;
+          owl:onProperty partOf: ;
+          owl:someValuesFrom :DivisionProcess ] .
+
+:DenominatorAssignment rdf:type owl:Class ;
+    rdfs:subClassOf 
+        InputAssignment: ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty hasParticipant: ;
+          owl:someValuesFrom :Number ],
+        [ rdf:type owl:Restriction ;
+          owl:onProperty partOf: ;
+          owl:someValuesFrom :DivisionProcess ] .
+
+:QuotientAssignment rdf:type owl:Class ;
+    rdfs:subClassOf 
+        OutputAssignment: ,
+        [ rdf:type owl:Restriction ;
+          owl:onProperty hasParticipant: ;
+          owl:someValuesFrom :Number ],
+        [ rdf:type owl:Restriction ;
+          owl:onProperty partOf: ;
+          owl:someValuesFrom :DivisionProcess ] .
+
+############################
+#   INDIVIDUALS
+############################
+
+:num1 rdf:type :Number ;
+      hasSpecifiedValue: &quot;10&quot;^^xsd:integer ;
+      isSpecifiedInputOf: :div1 .
+
+:num2 rdf:type :Number ;
+      hasSpecifiedValue: &quot;2&quot;^^xsd:integer ;
+      isSpecifiedInputOf: :div1 .
+
+:quotient1 rdf:type :Number ;
+      hasSpecifiedValue: &quot;5&quot;^^xsd:integer ;
+      isSpecifiedOutputOf: :div1 .
+
+:div1 rdf:type :DivisionProcess .
+
+:numerator_assign rdf:type :NumeratorAssignment ;
+    hasParticipant: :num1 ;
+    partOf: :div1 .
+
+:denominator_assign rdf:type :DenominatorAssignment ;
+    hasParticipant: :num2 ;
+    partOf: :div1 .
+
+:quotient_assign rdf:type :QuotientAssignment ;
+    hasParticipant: :quotient1 ;
+    partOf: :div1 .
+</code></pre></div>
+<h2 id="more-patterns-at-github">More patterns at GitHub</h2>
+<p>More patterns can be found in the patterns folder :</p>
+<p><a href="https://github.com/materialdigital/core-ontology/tree/main/patterns">https://github.com/materialdigital/core-ontology/tree/main/patterns</a></p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../Ontology_structure2/" class="btn btn-neutral float-left" title="Ontology Structure"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../PMDco%20User%20Guide/" class="btn btn-neutral float-right" title="PMDco User Guide">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../Ontology_structure2/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../PMDco%20User%20Guide/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
