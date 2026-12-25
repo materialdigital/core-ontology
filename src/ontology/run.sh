@@ -72,7 +72,7 @@ if [ -n "$TAG_IN_IMAGE" ]; then
   ODK_TAG=$TAG_IN_IMAGE
   ODK_IMAGE=$(echo $ODK_IMAGE | awk -F':' '{ print $1 }')
 fi
-ODK_TAG=${ODK_TAG:-latest}
+ODK_TAG=${ODK_TAG:-v1.7}  # pinned — see tools.lock / SETUP.md (was: latest)
 
 ODK_JAVA_OPTS=${ODK_JAVA_OPTS:--Xmx8G}
 

@@ -8,7 +8,7 @@ set -e
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
 OUT=/tmp/pmdco-pr-check
-ODK_IMAGE=obolibrary/odkfull:v1.6
+ODK_IMAGE=obolibrary/odkfull:v1.7  # pinned — see tools.lock / SETUP.md
 SKIP_ANNOTATE=0
 SKIP_ODK=0
 SKIP_SHACL=0
@@ -51,7 +51,7 @@ if [[ "${SKIP_ANNOTATE}" -eq 0 ]]; then
       set -e
 
       echo "--- Installing Python dependencies ---"
-      pip install pyshacl rdflib -q --break-system-packages
+      pip install pyshacl==0.40.2 rdflib==7.6.0 -q --break-system-packages
 
       echo "--- Merging ontology ---"
       robot merge \
@@ -119,7 +119,7 @@ if [[ "${SKIP_SHACL}" -eq 0 ]]; then
       set -e
 
       echo "--- Installing pyshacl ---"
-      pip install pyshacl -q --break-system-packages
+      pip install pyshacl==0.40.2 -q --break-system-packages
 
       echo "--- Merging ontology ---"
       robot merge \
