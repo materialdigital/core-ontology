@@ -84,6 +84,9 @@ chmod +x /opt/odk-env/bin/Konclude
 ```sh
 . /opt/odk-env/bin/activate-odk-environment.sh   # robot, Konclude, plugins, ODK_RESOURCES_DIR
 export PATH=/opt/odk/bin:$PATH                   # odk CLI, pyshacl, rdflib
+# ODK_VERSION is set by the docker images but not by native odk-core;
+# odk update/seed use it for the generated Makefile header:
+export ODK_VERSION=v1.7                          # keep in sync with tools.lock (ODK_IMAGE_TAG)
 ```
 
 ## Verification
@@ -148,6 +151,25 @@ and Makefile-generator mismatch, warns when `MAKFILE_ODK_VERSION` ≠
 It runs on every PR via `.github/workflows/toolchain-drift.yaml` and can be
 run locally at any time.
 
+**odk-core ↔ ODK version mapping.** There is no CLI flag for the ODK
+version; the installed package only knows its own version
+(`odk-core` 0.1.4). The mapping to the ODK release (v1.7) is stated in the
+GitHub release body of each `odkcore-X.Y.Z` tag ("This release is the core
+of the Ontology Development Kit v1.7."): extract the installed version, then
+query the release:
+
+```sh
+V=$(/opt/odk/bin/python -c "import incatools.odk; print(incatools.odk.__version__)")
+curl -s "https://api.github.com/repos/INCATools/odkcore/releases/tags/odkcore-$V" \
+  | grep -oE 'core of the Ontology Development Kit v[0-9.]+' \
+  | grep -oE 'v[0-9.]+'   # -> v1.7, must match ODK_IMAGE_TAG in tools.lock
+```
+
+The mapping is release-body prose, not a machine-readable field — use this as
+a consistency cross-check when bumping `tools.lock`, not as the source of
+the pin (which is why `ODK_CORE_VERSION` and `ODK_IMAGE_TAG` are separate
+entries).
+
 **Upgrade process** (one PR, in this order):
 
 1. Test the new version locally first (this setup takes minutes):
@@ -171,10 +193,11 @@ upgrading ODK:
 
 ```sh
 cd src/ontology
-sh run.sh update_repo        # or directly: /opt/odk/bin/odk update -C pmdco-odk.yaml -g
+sh run.sh update_repo        # or natively: ODK_VERSION=v1.7 odk update
 ```
 
-Review the diff before committing.
+Review the diff before committing. Note: `odk update` also rewrites
+`run.sh` — re-apply the pinned `ODK_TAG` default afterwards.
 
 ## Day-to-day
 
