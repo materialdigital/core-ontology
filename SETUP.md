@@ -84,6 +84,9 @@ chmod +x /opt/odk-env/bin/Konclude
 ```sh
 . /opt/odk-env/bin/activate-odk-environment.sh   # robot, Konclude, plugins, ODK_RESOURCES_DIR
 export PATH=/opt/odk/bin:$PATH                   # odk CLI, pyshacl, rdflib
+# ODK_VERSION is set by the docker images but not by native odk-core;
+# odk update/seed use it for the generated Makefile header:
+export ODK_VERSION=v1.7                          # keep in sync with tools.lock (ODK_IMAGE_TAG)
 ```
 
 ## Verification
@@ -171,10 +174,11 @@ upgrading ODK:
 
 ```sh
 cd src/ontology
-sh run.sh update_repo        # or directly: /opt/odk/bin/odk update -C pmdco-odk.yaml -g
+sh run.sh update_repo        # or natively: ODK_VERSION=v1.7 odk update
 ```
 
-Review the diff before committing.
+Review the diff before committing. Note: `odk update` also rewrites
+`run.sh` — re-apply the pinned `ODK_TAG` default afterwards.
 
 ## Day-to-day
 
