@@ -52,6 +52,10 @@ Default to `SubClassOf` (necessary conditions, matching the existing idiom e.g. 
   - `disposition of` (`obo:RO_0000092`) — potentialities / tendencies
   - `role of` (`obo:RO_0000081`) — roles
   - `function of` (`obo:RO_0000079`) — functions
+- **Top-level classification reference: BFO 2.0 decision tree** (https://github.com/mkeet/BFO2DecisionDiagram, `BFO_2_0_decision_tree.xml`). PMDco adds only few concepts on top: `process attribute`, `portion of matter` / `chemical substance`. Key fork for property classes: specifically dependent → *requires further process to be realised?* → yes: realizable entity (situational → role; by evolution/design to realise specific processes → function; else disposition); no: quality (depends on ≥2 non-identical bearers → relational quality).
+- **`has realization` (`BFO_0000054`) carries domain `realizable entity`** in the imported BFO: using it makes the class inferred as realizable (disposition/role/function), *not* a quality. This is the ontology's convention for material characteristics: `material ⊑ has characteristic some realizable entity` — characteristics are revealed by their associated process. So pair `has realization some <process>` with `disposition of` (or role/function), never with `quality of`.
+- **Bearer granularity**: pick the bearer level at which the phenomenon physically occurs (e.g. optical absorptance belongs to the `surface layer (fiat object part)` PMD_0000965, not to the whole material).
+- **Capabilities** (e.g. `radiation absorption capability`): keep out of axioms for now — they are not stable concepts. Do not anchor definitions to them.
 - Bin choice note: quantitative material properties (e.g. hardness) are **not** well-defined mechanical quantities — they are outcomes of defined test procedures — and belong under `characteristic material property` (PMD_0020335), which already carries the necessary condition `characteristic of some material ∪ bearer-with-material-part`.
 - **Inference to `property` (PMD_0020265) already works:** `a portions property` (PMD_0023004) is defined as `characteristic of some portion of matter ∪ relational property of some portion of matter` and sits under `property by bearer` (PMD_0023003) `⊑ facetted property` (PMD_0023002) `⊑ property`. Any class with the bearer relation above is inferred into `property` through that chain. Verified on `PMD_0010013` (hardenable).
 - When re-parenting an existing class: replace its single asserted parent; keep unrelated existing restriction parents untouched.
@@ -108,6 +112,10 @@ From `src/ontology/`:
 - Project-specific targets in `pmdco.Makefile`: `autoshapes` (delegates to `sh utils/generate-auto-shapes.sh`), `update-ontology-annotations`, `$(ONT)-base.owl`, `$(ONT)-minimal.owl`.
 
 After any hierarchy change, check reasoning results for unexpected inferences before committing.
+
+### Commit rule (mandatory)
+
+Before **every** `git commit`, display the full diff of the staged/changed content (`git diff` / affected blocks) so the user can review it, and ask for confirmation. Do not commit until the user has explicitly confirmed.
 
 ## Typical refactors
 
