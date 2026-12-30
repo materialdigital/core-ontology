@@ -1,0 +1,48 @@
+@prefix ex: <https://example.org/pmdco-role-function/> .
+@prefix bfo: <http://purl.obolibrary.org/obo/BFO_> .
+@prefix ro: <http://purl.obolibrary.org/obo/RO_> .
+@prefix pmdco: <https://w3id.org/pmd/co/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# An illustrative application ABox, not an extension of PMDco's TBox.
+ex:role_function_example a owl:Ontology .
+
+# One and the same bearer in two contexts.
+ex:oil_x a bfo:0000040 ;
+    rdfs:label "oil_x"@en ;
+    ro:0000087 ex:lubricant_role_01, ex:medium_role_01 ;
+    ro:0000085 ex:lubricating_function_01 ;
+    ro:0000091 ex:heat_transfer_disposition_01 ;
+    ro:0000056 ex:wheel_turning_01, ex:bearing_friction_01, ex:quenching_01 .
+
+# Distinct realizable entities. Function is *already* a disposition in BFO.
+ex:lubricant_role_01 a pmdco:PMD_0025026 ;
+    rdfs:label "Lubricant role (wheel bearing, t1)"@en ;
+    bfo:0000054 ex:bearing_friction_01 .
+ex:lubricating_function_01 a bfo:0000034 ;
+    rdfs:label "lubricating function (designed friction reduction)"@en ;
+    bfo:0000054 ex:bearing_friction_01 .
+ex:heat_transfer_disposition_01 a bfo:0000016 ;
+    rdfs:label "heat-transfer disposition"@en ;
+    bfo:0000054 ex:quenching_01 .
+ex:medium_role_01 a pmdco:PMD_0020114 ;
+    rdfs:label "Medium role (quenching bath, t2)"@en ;
+    bfo:0000054 ex:quenching_01 .
+
+# The lubrication subprocess belongs to wheel turning at t1.
+ex:wheel_turning_01 a bfo:0000015 ;
+    rdfs:label "Wheel-turning process (at t1)"@en ;
+    bfo:0000051 ex:bearing_friction_01 ;
+    bfo:0000199 ex:t1 .
+ex:bearing_friction_01 a pmdco:PMD_0020263 ;
+    rdfs:label "Bearing-friction/lubrication subprocess (at t1)"@en ;
+    bfo:0000199 ex:t1 .
+
+# A later, distinct application. No quenching function is asserted.
+ex:quenching_01 a bfo:0000015 ;
+    rdfs:label "Quenching process (at t2)"@en ;
+    bfo:0000199 ex:t2 .
+ex:t1 a bfo:0000202 ; rdfs:label "interval t1"@en .
+ex:t2 a bfo:0000202 ; rdfs:label "interval t2"@en .
